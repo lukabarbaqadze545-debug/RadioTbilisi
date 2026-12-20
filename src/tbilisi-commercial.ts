@@ -54,11 +54,10 @@ function cityCampaignExamples() {
       id + '">' + campaign.label + ' ' + icon('arrows', 15) + '</button>').join('') + '</div></section>'
 }
 
-function cityCampaignSummary(brief: Brief, form: HTMLFormElement) {
-  const audience = new FormData(form).get('audience')
+function cityCampaignSummary(brief: Brief) {
   return '<dl class="city-campaign-summary"><div><dt>მიზანი</dt><dd>' + brief.goal + '</dd></div>' +
-    '<div><dt>სამიზნე რეგიონი</dt><dd>' + brief.region + '</dd></div>' +
-    '<div><dt>სამიზნე აუდიტორია</dt><dd>' + escapeHtml(typeof audience === 'string' ? audience : '') + '</dd></div>' +
+    '<div><dt>სამიზნე რეგიონი</dt><dd>' + brief.region + (brief.district ? ' · ' + brief.district : '') + '</dd></div>' +
+    '<div><dt>სამიზნე აუდიტორია</dt><dd>' + escapeHtml(brief.audience ?? '') + '</dd></div>' +
     '<div><dt>ვადა და ბიუჯეტი</dt><dd>' + brief.days + ' დღე · ' + money(brief.budget) + '</dd></div>' +
-    '<div><dt>განთავსების არხები</dt><dd>' + brief.channels.map(channel => channelLabels[channel]).join(' + ') + '</dd></div></dl>'
+    '<div><dt>განთავსების არხები</dt><dd>' + brief.channels.map(channel => channelLabels[channel]).join(' + ') + (brief.partnerTV ? ' · პარტნიორი TV (სცენარი)' : '') + '</dd></div></dl>'
 }

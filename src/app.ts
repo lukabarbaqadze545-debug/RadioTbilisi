@@ -209,6 +209,7 @@ const modalClose = () => `<button type="button" class="bare modal-close" data-cl
 
 function adForm(brand: BrandId, campaign?: keyof typeof cityCampaigns) {
   brief = defaultBrief(brand)
+  const selectedDistrict = root.querySelector<HTMLSelectElement>('#city-district')?.value
   if (campaign && brand === 'tbilisi') {
     brief.goal = cityCampaigns[campaign].goal
     brief.region = cityCampaigns[campaign].region
@@ -219,13 +220,15 @@ function adForm(brand: BrandId, campaign?: keyof typeof cityCampaigns) {
       <label>სატესტო დამკვეთი<select name="advertiser">${Object.entries(advertisers).map(([id, label]) => option(id, label)).join('')}</select></label>
       <label>კამპანიის მიზანი<select name="goal">${goals.map(goal => option(goal, goal, brief!.goal)).join('')}</select></label>
       <label>სამიზნე რეგიონი<select name="region">${regions.map(region => option(region, region, brief!.region)).join('')}</select></label>
-      ${brand === 'tbilisi' ? `<label>სამიზნე აუდიტორია<select name="audience" aria-describedby="city-audience-note">${cityAudiences.map(audience => option(audience, audience, campaign ? cityCampaignAudience[campaign] : cityAudiences[0])).join('')}</select><small id="city-audience-note">აუდიტორია ჩანს კამპანიის წინასწარ შეჯამებაში.</small></label>` : ''}
+      ${brand === 'tbilisi' ? `<label>სამიზნე აუდიტორია<select name="audience" aria-describedby="city-audience-note">${cityAudiences.map(audience => option(audience, audience, campaign ? cityCampaignAudience[campaign] : cityAudiences[0])).join('')}</select><small id="city-audience-note">არჩეული აუდიტორია გადაეცემა Ads Manager-ს.</small></label>` : ''}
+      ${brand === 'tbilisi' ? `<label id="ad-district-field">თბილისის რაიონი<select name="district">${option('', 'მთელი თბილისი')}${cityDistricts.map(name => option(name, name, selectedDistrict)).join('')}</select></label>` : ''}
       <label>სატესტო ბიუჯეტი (₾)<input name="budget" type="number" min="1" max="1000000" step="1" value="${brief.budget}" required></label>
       <label>ხანგრძლივობა (დღე)<input name="days" type="number" min="1" max="90" step="1" value="${brief.days}" required></label>
     </div>
     <fieldset class="channel-field"><legend>განთავსების არხები</legend><div class="channel-choices">
       ${channels.map(channel => `<label class="channel-option"><input type="checkbox" name="channels" value="${channel}" ${brief!.channels.includes(channel) ? 'checked' : ''}> ${icon(channel === 'fm' ? 'radio' : 'grid', 19)} <span>${channelLabels[channel]}</span></label>`).join('')}
     </div></fieldset>
+    ${brand === 'tbilisi' ? '<label class="channel-option"><input type="checkbox" name="partnerTV"> პარტნიორი ტელევიზიის სცენარი · ცალკე შეთანხმებით</label>' : ''}
     <div id="quote" class="quote" aria-live="polite"></div>
     <div class="form-end"><button class="button primary" type="submit" id="send-request">სატესტო მოთხოვნის გაგზავნა ${icon('arrows', 17)}</button></div>
   </form>`)
@@ -237,12 +240,23 @@ function readBrief(form: HTMLFormElement, brand: BrandId): Brief | undefined {
   if (!chosen.length || Array.from(form.querySelectorAll('input')).some(input => !input.validity.valid)) return
   const advertiser = fd.get('advertiser') as Advertiser
   if (!Object.hasOwn(advertisers, advertiser)) return
-  return { brand, advertiser, goal: fd.get('goal') as Goal, region: fd.get('region') as Region, days: Number(fd.get('days')), budget: Number(fd.get('budget')), channels: chosen }
+  const region = fd.get('region') as Region
+  const selectedDistrict = fd.get('district') as CityDistrict
+  const selectedAudience = fd.get('audience') as typeof cityAudiences[number]
+  const district = brand === 'tbilisi' && region === 'თბილისი' && cityDistricts.includes(selectedDistrict) ? selectedDistrict : undefined
+  const audience = brand === 'tbilisi' && cityAudiences.includes(selectedAudience) ? selectedAudience : undefined
+  const partnerTV = brand === 'tbilisi' && fd.has('partnerTV') ? true : undefined
+  return { brand, advertiser, district, audience, partnerTV, goal: fd.get('goal') as Goal, region, days: Number(fd.get('days')), budget: Number(fd.get('budget')), channels: chosen }
 }
 function renderQuote() {
   if (!brief) return
   const form = document.querySelector<HTMLFormElement>('#ad-form')
   if (!form) return
+  const district = form.querySelector<HTMLSelectElement>('[name="district"]')
+  if (district) {
+    district.disabled = form.querySelector<HTMLSelectElement>('[name="region"]')?.value !== 'თბილისი'
+    district.closest('label')!.hidden = district.disabled
+  }
   const current = readBrief(form, brief.brand)
   const target = form.querySelector<HTMLElement>('#quote')!
   const submit = form.querySelector<HTMLButtonElement>('#send-request')!
@@ -256,7 +270,7 @@ function renderQuote() {
   target.innerHTML = `<div class="quote-title"><div><small>რეკომენდებული სატესტო პაკეტი</small><strong>${escapeHtml(quote.name)}</strong></div><b>${money(quote.cost)}</b></div>
     <p>${escapeHtml(tariffs[quote.key].description)}</p>
     <p class="quote-details">ილუსტრაციული ფასი · ${money(quote.daily)} დღეში × ${current.days} დღე × ${quote.regionFactor} (რეგიონი) × ${quote.goalFactor} (მიზანი)${quote.fmBrands.length ? ` · FM: ${quote.fmBrands.map(id => brands[id].short).join(', ')}` : ''}</p>
-    ${current.brand === 'tbilisi' ? cityCampaignSummary(current, form) : ''}
+    ${current.brand === 'tbilisi' ? cityCampaignSummary(current) : ''}
     <p class="${quote.within ? 'within' : 'over'}">${icon(quote.within ? 'check' : 'ad', 15)} ${quote.within ? 'შეესაბამება შენს ბიუჯეტს' : `ბიუჯეტს აჭარბებს ${money(quote.cost - current.budget)}-ით. შეცვალე ბიუჯეტი, დღეები ან არხები.`}</p>`
   submit.disabled = !quote.within
 }
@@ -271,7 +285,7 @@ function sendRequest(form: HTMLFormElement) {
   openModal(`<div class="modal-head success">${modalClose()}<div class="success-icon">${icon('check', 31)}</div>${demoTag()}
     <h2 id="modal-title">სატესტო მოთხოვნა შექმნილია</h2>
     <p><strong>${order.id}</strong> · ${brands[current.brand].name}<br>${escapeHtml(quote.name)} · ${money(quote.cost)} · სატესტო</p>
-    ${current.brand === 'tbilisi' ? cityCampaignSummary(current, form) : ''}
+    ${current.brand === 'tbilisi' ? cityCampaignSummary(current) : ''}
     ${!storageAvailable ? '<p>ბრაუზერის შენახვა მიუწვდომელია. ჩანაწერი ხელმისაწვდომია გვერდის განახლებამდე.</p>' : ''}
     <div class="form-end"><a class="button primary" href="${requestDestination(order)}" data-close>მოთხოვნის ნახვა პანელში ${icon('arrows', 17)}</a><button type="button" class="button button-outline" data-export="${order.id}">JSON ჩამოტვირთვა</button></div>
   </div>`)
