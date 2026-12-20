@@ -1,0 +1,161 @@
+[data-theme="tbilisi"] {
+  --paper: #10171d;
+  --surface: #172229;
+  --mast: #121d23;
+  --soft: #1c2a32;
+  --ink: #f2f7f5;
+  --muted: #bac9c9;
+  --line: #3a4d54;
+  --accent: #b9ed8f;
+  --accent-ink: #c7f2a8;
+  --accent-soft: #24372b;
+  --on-accent: #152119;
+  --net: #0b1216;
+  --net-ink: #c5d1d3;
+  --player: #0d191c;
+  --player-muted: #b9ed8f;
+  --card-radius: 5px;
+}
+[data-theme="tbilisi"] .station-inner { min-height: 70px; }
+[data-theme="tbilisi"] .station-brand small { color: var(--accent-ink); font-size: 13px; font-weight: 700; }
+[data-theme="tbilisi"] .station-ad { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+[data-theme="tbilisi"] .station-ad:hover { background: #d8f8c2; }
+[data-theme="tbilisi"] .mark-tbilisi { background: var(--accent); color: var(--on-accent); }
+.city-label { display: block; color: var(--accent-ink); font-size: 12px; line-height: 1.45; font-weight: 700; }
+
+.city-onair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto; gap: 10px 22px; align-items: center; margin-block: 18px 24px; padding: 11px 16px; background: var(--surface); border-inline-start: 3px solid var(--accent); }
+.city-onair strong { display: block; margin-top: 4px; font-size: 16px; line-height: 1.45; }
+.city-onair .text-link { min-height: 44px; }
+.city-onair .button { min-width: 155px; }
+.city-front { padding-bottom: 24px; }
+.city-front h1 { font: 700 clamp(27px, 4.5vw, 53px)/1.18 var(--sans); letter-spacing: -.025em; }
+.city-front .section-title { border-bottom-color: var(--accent); }
+.city-front-grid { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 16px; }
+[data-theme="tbilisi"] .story-body { grid-template-columns: minmax(0, 1fr) auto; }
+[data-theme="tbilisi"] .story-title { overflow-wrap: anywhere; }
+.city-lead .story-image { aspect-ratio: 2.4; }
+.city-lead .story-body { padding: clamp(12px, 2.3vw, 24px); }
+.city-lead .story-title { font: 700 clamp(23px, 3.3vw, 42px)/1.24 var(--sans); }
+.city-lead-summary { grid-column: 1 / -1; max-width: 63ch; color: var(--muted); font-size: 15px; margin-top: 5px; }
+.city-featured { display: flex; flex-direction: column; padding: 12px 14px; border: 1px solid var(--line); background: var(--surface); border-radius: var(--card-radius); min-width: 0; }
+.city-featured h2 { font-size: clamp(19px, 2vw, 26px); }
+.city-featured .story { display: grid; grid-template-columns: minmax(75px, 32%) minmax(0, 1fr); align-items: center; flex: 1; gap: 10px; padding-block: 10px; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.city-featured .story:first-of-type { margin-top: 8px; }
+.city-featured .story-image { aspect-ratio: 1.22; border-radius: 3px; }
+.city-featured .story-title { font-size: clamp(15px, 1.35vw, 19px); line-height: 1.38; }
+.city-featured .story-body { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0; }
+.city-featured .story-icon { display: none; }
+.city-featured .story:hover .story-title { text-decoration: underline; text-underline-offset: 3px; }
+
+.city-ad-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; padding: 14px 18px; border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); background: var(--accent-soft); }
+.city-ad-strip h2 { font-size: clamp(19px, 2.2vw, 27px); }
+.city-ad-strip p { color: var(--muted); }
+.city-news.content-section { padding-block: 28px; }
+.city-news .discovery { display: grid; gap: 10px; }
+.city-discovery-fields { display: flex; flex-wrap: wrap; gap: 9px 12px; }
+.city-news .content-search { min-width: 0; }
+.city-news .category-nav button, .city-calendar .category-nav button { min-height: 44px; }
+.city-news [aria-pressed="true"], .city-calendar [aria-pressed="true"] { border-color: var(--accent-ink); font-weight: 700; }
+.city-calendar { padding-bottom: 28px; }
+.city-event-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0 0; padding: 0; }
+.city-event-list li { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 9px; padding: 11px; border: 1px solid var(--line); background: var(--surface); border-radius: var(--card-radius); }
+.city-event-list time { display: block; color: var(--accent-ink); font-size: 20px; font-weight: 700; }
+.city-event-list li > div:first-child span { font-size: 11px; color: var(--muted); }
+.city-event-list h3 { font-size: 16px; line-height: 1.4; }
+.city-event-list p { margin-top: 3px; color: var(--muted); font-size: 13px; }
+
+[data-theme="tbilisi"] .editorial-page { padding-top: 24px; }
+[data-theme="tbilisi"] .article-detail { max-width: 760px; }
+[data-theme="tbilisi"] .article-detail h1 { line-height: 1.24; }
+[data-theme="tbilisi"] .article-photo { height: auto; }
+.city-article-credits { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 14px; color: var(--muted); font-size: 13px; }
+.city-article-credits .text-link { min-height: 42px; }
+.city-related { margin-top: 28px; }
+
+.city-quiz-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.city-quiz-cards article { display: flex; flex-direction: column; gap: 8px; align-items: start; }
+.city-quiz-cards h3 { flex: 1; font-size: clamp(15px, 1.6vw, 20px); }
+.city-quiz-form { padding: 14px clamp(14px, 4vw, 27px) 21px; }
+.city-quiz-form fieldset { min-width: 0; margin: 0 0 13px; border: 0; padding: 0; }
+.city-quiz-form legend { margin-bottom: 5px; padding: 0; font-weight: 700; }
+.city-quiz-form label { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-block: 4px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 4px; }
+.city-quiz-form label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+[data-theme="tbilisi"] :is(.city-quiz-form, .interaction-card) input[type="radio"] { padding: 0; width: 16px; height: 16px; min-height: 0; margin: 2px 0 0; flex: 0 0 16px; accent-color: var(--accent); }
+.city-quiz-form ol { margin: 0 0 12px; padding-inline-start: 23px; }
+.city-quiz-form li + li { margin-top: 7px; }
+.city-show-list .show-item { min-height: 76px; }
+.city-show-list .city-label { font-size: 11px; }
+.city-archive { margin-top: 13px; padding: 11px 13px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--card-radius); }
+.city-archive p { color: var(--muted); margin-block: 4px 7px; }
+.city-archive audio { display: block; width: min(100%, 340px); }
+
+[data-theme="tbilisi"] .offer-page { padding-top: 23px; }
+[data-theme="tbilisi"] .offer-intro { border-inline-start: 3px solid var(--accent); }
+.city-ad-examples > div:last-child { display: flex; gap: 8px; flex-wrap: wrap; }
+.city-partners > p:first-of-type { max-width: 74ch; }
+.city-partners > p .text-link { display: inline; text-decoration: underline; text-underline-offset: 3px; }
+.city-partner-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 12px; margin-top: 12px; }
+.city-partner-grid > * { padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--card-radius); min-width: 0; }
+.city-partner-grid label { min-width: 0; }
+.city-partner-grid fieldset { min-width: 0; margin: 9px 0 0; padding: 0; border: 0; display: grid; gap: 4px; }
+.city-partner-grid legend { padding: 0; margin-bottom: 5px; }
+.city-partner-preview h3 { color: var(--accent-ink); font-size: 18px; }
+.city-partner-preview p { margin-top: 6px; }
+.city-partner-preview ul { margin: 8px 0 0; padding-inline-start: 21px; }
+.city-partner-preview li + li { margin-top: 4px; }
+#city-audience-note { color: var(--muted); font-size: 11px; font-weight: 400; }
+.city-campaign-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; padding-top: 9px; margin-top: 9px; border-top: 1px solid var(--line); text-align: start; }
+.city-campaign-summary dt { color: var(--muted); font-size: 11px; }
+.city-campaign-summary dd { font-size: 13px; font-weight: 700; }
+
+.city-dock { position: fixed; inset: auto 0 0; z-index: 4; background: var(--player); padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--line); }
+.city-dock .player { min-height: 64px; padding: 6px 0; border: 0; box-shadow: none; }
+.city-dock .play-main { width: 44px; height: 44px; }
+.city-dock .track-status { line-height: 1.3; }
+.city-dock .volume { min-height: 44px; }
+.city-dock .waveform i { animation: none; }
+#app:has(.city-dock) { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+[data-theme="tbilisi"] .notice { bottom: calc(76px + env(safe-area-inset-bottom)); }
+#app:has(.city-dock) :focus-visible { scroll-margin-bottom: 76px; }
+
+@media (max-width: 820px) {
+  .city-front-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .city-featured .story { grid-template-columns: 95px minmax(0, 1fr); }
+  .city-featured .story-image { aspect-ratio: 1.5; }
+}
+@media (max-width: 740px) {
+  [data-theme="tbilisi"] .mobile-menu { display: grid; width: 42px; min-height: 44px; }
+  [data-theme="tbilisi"] .site-nav {
+    display: none; position: absolute; top: 100%; inset-inline: 0; justify-content: center;
+    flex-wrap: wrap; background: var(--mast); padding: 8px 12px; border-bottom: 1px solid var(--line);
+  }
+  [data-theme="tbilisi"] .site-nav.open { display: flex; }
+  [data-theme="tbilisi"] .site-nav a { padding-block: 10px; }
+  .city-dock .player { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 9px; }
+  .city-dock .waveform { display: none; }
+  .city-quiz-cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 580px) {
+  [data-theme="tbilisi"] .network-inner { grid-template-columns: minmax(0, 1fr) auto; }
+  [data-theme="tbilisi"] :is(.network-home, .network-admin) { white-space: normal; }
+  [data-theme="tbilisi"] :is(.network-home, .network-admin) svg { flex-shrink: 0; }
+  [data-theme="tbilisi"] .network-links { flex-wrap: wrap; }
+  [data-theme="tbilisi"] .station-brand { min-width: 0; flex-shrink: 1; }
+  [data-theme="tbilisi"] .station-ad { min-height: 44px; }
+  .city-front .section-title { flex-wrap: wrap; }
+  .city-onair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; padding: 9px; margin-block: 12px 16px; }
+  .city-onair strong { font-size: 13px; }
+  .city-onair .button { min-width: 0; padding-inline: 5px; font-size: 12px; }
+  .city-onair .button svg { flex-shrink: 0; width: 16px; }
+  .city-lead .story-image { aspect-ratio: 1.65; }
+  .city-news .content-search { width: 100%; }
+  .city-news .content-search :is(select, input), .city-partner-grid select { min-width: 0; font-size: 16px; }
+  .city-event-list, .city-partner-grid { grid-template-columns: minmax(0, 1fr); }
+  [data-theme="tbilisi"] .format-option { padding: 10px; }
+  [data-theme="tbilisi"] .ad-preview .waveform i:nth-child(n+14) { display: none; }
+  [data-theme="tbilisi"] .ad-form .fields-grid label:has(select) { grid-column: 1 / -1; }
+  [data-theme="tbilisi"] .ad-form :is(select, input[type="number"]) { min-width: 0; font-size: 16px; }
+  [data-theme="tbilisi"] .quote-title { flex-wrap: wrap; }
+  .city-dock .volume .bare { width: 40px; }
+  .city-dock .volume input { width: clamp(42px, 12vw, 62px); }
+}

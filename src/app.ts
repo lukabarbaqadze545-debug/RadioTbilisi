@@ -85,7 +85,7 @@ function schedule(brand: Brand) {
 function player(brand: BrandId) {
   return `<div class="player" id="player" aria-label="რადიოპლეერი">
     <button type="button" class="play-main" data-play aria-label="მოსმენა">${icon('play', 25)}</button>
-    <div class="track"><span class="track-status"><i></i> სადემონსტრაციო ეთერი</span><strong>${brands[brand].sound}</strong></div>
+    <div class="track"><span class="track-status"><i></i> ${brand === 'tbilisi' ? 'FM 93.5 · დემო აუდიო' : 'სადემონსტრაციო ეთერი'}</span><strong>${brand === 'tbilisi' ? cityProgramme().current : brands[brand].sound}</strong></div>
     ${waveform()}
     <div class="volume"><button class="bare" type="button" data-mute aria-label="ხმის გამორთვა">${icon('volume', 20)}</button><input type="range" min="0" max="100" value="${audio.muted ? 0 : audio.volume * 100}" aria-label="ხმის დონე" id="volume"></div>
   </div>`
@@ -95,7 +95,7 @@ function publicHeader(id: BrandId) {
   return `${topbar(id)}<header class="station-header"><div class="shell station-inner">
     <a class="station-brand" href="#${id}">${logo(id)} <span><b>${brand.name}</b><small>${brand.format}</small></span></a>
     <nav class="site-nav" id="station-navigation" aria-label="სადგურის მენიუ">
-      <a href="#${id}/news">${id === 'hereti' ? 'სიახლეები' : brand.section}</a><a href="#${id}/shows">გადაცემები</a><a href="#${id}/schedule">განრიგი</a>
+      ${id === 'tbilisi' ? '<a href="#tbilisi/news">ქალაქი</a><a href="#tbilisi/events">კალენდარი</a><a href="#tbilisi/shows">რადიო</a><a href="#tbilisi/engagement">ქვიზები</a>' : `<a href="#${id}/news">${id === 'hereti' ? 'სიახლეები' : brand.section}</a><a href="#${id}/shows">გადაცემები</a><a href="#${id}/schedule">განრიგი</a>`}
     </nav>
     <div class="station-actions"><a class="button button-outline station-ad" href="#${id}/advertise">${icon('ad', 17)} <span>განათავსე რეკლამა</span></a><button type="button" class="bare mobile-menu" data-menu aria-expanded="false" aria-controls="station-navigation" aria-label="მენიუ">${icon('menu')}</button></div>
   </div></header>`
@@ -121,20 +121,27 @@ function publicPage(id: BrandId) {
       ${discovery(id)}
     </section>
     <section class="shell engagement-section" id="engagement">${engagementSection(id)}</section>
-    <section class="schedule-area"><div class="shell broadcasting-grid">
-      <div id="shows" class="broadcast-shows"><div class="section-title"><h2>გადაცემები</h2></div>
-        <div class="show-list">${brand.shows.map((show, i) => `<button type="button" class="show-item" data-show="${i}"><span class="show-icon">${icon('radio', 20)}</span><span><b>${show.title}</b><small>${show.description}</small></span>${icon('diagonal', 17)}</button>`).join('')}</div>
-      </div>
-      <div id="schedule" class="broadcast-schedule"><div class="section-title"><h2>განრიგი</h2><span class="section-note">თბილისის დრო · დემო</span></div><div id="schedule-content">${schedule(brand)}</div></div>
-    </div></section>
+    ${broadcasting(id)}
     <section class="shell commercial-wrap"><div class="commercial"><div><h2>განათავსე რეკლამა</h2><p>აირჩიე აუდიტორია, არხები და ბიუჯეტი. მიიღე სატესტო შეთავაზება და გააგზავნე მოთხოვნა.</p></div><a class="button primary" href="#${id}/advertise">სარეკლამო შეთავაზება ${icon('arrows', 17)}</a></div></section>
   </main>${bottom(id)}`
+}
+function broadcasting(id: BrandId) {
+  const brand = brands[id]
+  return `<section class="schedule-area"><div class="shell broadcasting-grid">
+      <div id="shows" class="broadcast-shows"><div class="section-title"><h2>გადაცემები</h2></div>
+        <div class="show-list${id === 'tbilisi' ? ' city-show-list' : ''}">${brand.shows.map((show, i) => `<button type="button" class="show-item" data-show="${i}"><span class="show-icon">${icon('radio', 20)}</span><span>${id === 'tbilisi' ? `<span class="city-label">${show.time} · ${cityPresenterRoles[i]}</span>` : ''}<b>${show.title}</b><small>${show.description}</small></span>${icon('diagonal', 17)}</button>`).join('')}</div>
+        ${id === 'tbilisi' ? `<section class="city-archive"><h3>აუდიოარქივი</h3><p>თბილისის რიტმი · სადემონსტრაციო ჩანაწერი</p>
+          <audio controls preload="none" src="${assets['audio-tbilisi']}" aria-label="თბილისის რიტმის საცდელი ჩანაწერი"></audio></section>` : ''}
+      </div>
+      <div id="schedule" class="broadcast-schedule"><div class="section-title"><h2>განრიგი</h2><span class="section-note">თბილისის დრო · დემო</span></div><div id="schedule-content">${schedule(brand)}</div></div>
+    </div></section>`
 }
 function updatePlayer() {
   const playing = audioBrand === selectedBrand && (!audio.paused || audioStarting)
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-play]')) {
-    button.innerHTML = icon(playing ? 'pause' : 'play', button.classList.contains('play-main') ? 25 : 18) + (button.classList.contains('play-main') ? '' : `<span>${playing ? 'ეთერის შეჩერება' : 'ეთერის მოსმენა'}</span>`)
-    button.setAttribute('aria-label', playing ? 'ეთერის შეჩერება' : 'ეთერის მოსმენა')
+    const label = selectedBrand === 'tbilisi' ? (playing ? 'დემოს შეჩერება' : 'დემოს მოსმენა') : (playing ? 'ეთერის შეჩერება' : 'ეთერის მოსმენა')
+    button.innerHTML = icon(playing ? 'pause' : 'play', button.classList.contains('play-main') ? 25 : 18) + (button.classList.contains('play-main') ? '' : `<span>${label}</span>`)
+    button.setAttribute('aria-label', label)
     button.setAttribute('aria-pressed', String(playing))
   }
   root.querySelector('.player')?.classList.toggle('playing', playing)
@@ -174,7 +181,13 @@ async function togglePlay() {
     }
   }
 }
-audio.addEventListener('play', updatePlayer)
+audio.addEventListener('play', () => {
+  root.querySelector<HTMLAudioElement>('.city-archive audio')?.pause()
+  updatePlayer()
+})
+root.addEventListener('play', event => {
+  if (event.target instanceof HTMLAudioElement && event.target.closest('.city-archive')) audio.pause()
+}, true)
 audio.addEventListener('pause', updatePlayer)
 audio.addEventListener('volumechange', updatePlayer)
 
@@ -194,15 +207,20 @@ modal.addEventListener('click', event => {
 })
 const modalClose = () => `<button type="button" class="bare modal-close" data-close aria-label="დახურვა">${icon('close')}</button>`
 
-function adForm(brand: BrandId) {
+function adForm(brand: BrandId, campaign?: keyof typeof cityCampaigns) {
   brief = defaultBrief(brand)
+  if (campaign && brand === 'tbilisi') {
+    brief.goal = cityCampaigns[campaign].goal
+    brief.region = cityCampaigns[campaign].region
+  }
   openModal(`<div class="modal-head">${modalClose()}${demoTag()}<h2 id="modal-title">განათავსე რეკლამა</h2><p>მოთხოვნის წყარო — <strong>${brands[brand].name}</strong></p></div>
   <form id="ad-form" class="ad-form">
     <div class="fields-grid">
       <label>სატესტო დამკვეთი<select name="advertiser">${Object.entries(advertisers).map(([id, label]) => option(id, label)).join('')}</select></label>
-      <label>კამპანიის მიზანი<select name="goal">${goals.map(goal => option(goal)).join('')}</select></label>
-      <label>რეგიონი<select name="region">${regions.map(region => option(region, region, brief!.region)).join('')}</select></label>
-      <label>ბიუჯეტი (₾)<input name="budget" type="number" min="1" max="1000000" step="1" value="${brief.budget}" required></label>
+      <label>კამპანიის მიზანი<select name="goal">${goals.map(goal => option(goal, goal, brief!.goal)).join('')}</select></label>
+      <label>სამიზნე რეგიონი<select name="region">${regions.map(region => option(region, region, brief!.region)).join('')}</select></label>
+      ${brand === 'tbilisi' ? `<label>სამიზნე აუდიტორია<select name="audience" aria-describedby="city-audience-note">${cityAudiences.map(audience => option(audience, audience, campaign ? cityCampaignAudience[campaign] : cityAudiences[0])).join('')}</select><small id="city-audience-note">აუდიტორია ჩანს კამპანიის წინასწარ შეჯამებაში.</small></label>` : ''}
+      <label>სატესტო ბიუჯეტი (₾)<input name="budget" type="number" min="1" max="1000000" step="1" value="${brief.budget}" required></label>
       <label>ხანგრძლივობა (დღე)<input name="days" type="number" min="1" max="90" step="1" value="${brief.days}" required></label>
     </div>
     <fieldset class="channel-field"><legend>განთავსების არხები</legend><div class="channel-choices">
@@ -237,7 +255,8 @@ function renderQuote() {
   const quote = quoteFor(current, tariffs)
   target.innerHTML = `<div class="quote-title"><div><small>რეკომენდებული სატესტო პაკეტი</small><strong>${escapeHtml(quote.name)}</strong></div><b>${money(quote.cost)}</b></div>
     <p>${escapeHtml(tariffs[quote.key].description)}</p>
-    <p class="quote-details">${money(quote.daily)} დღეში × ${current.days} დღე × ${quote.regionFactor} (რეგიონი) × ${quote.goalFactor} (მიზანი)${quote.fmBrands.length ? ` · FM: ${quote.fmBrands.map(id => brands[id].short).join(', ')}` : ''}</p>
+    <p class="quote-details">ილუსტრაციული ფასი · ${money(quote.daily)} დღეში × ${current.days} დღე × ${quote.regionFactor} (რეგიონი) × ${quote.goalFactor} (მიზანი)${quote.fmBrands.length ? ` · FM: ${quote.fmBrands.map(id => brands[id].short).join(', ')}` : ''}</p>
+    ${current.brand === 'tbilisi' ? cityCampaignSummary(current, form) : ''}
     <p class="${quote.within ? 'within' : 'over'}">${icon(quote.within ? 'check' : 'ad', 15)} ${quote.within ? 'შეესაბამება შენს ბიუჯეტს' : `ბიუჯეტს აჭარბებს ${money(quote.cost - current.budget)}-ით. შეცვალე ბიუჯეტი, დღეები ან არხები.`}</p>`
   submit.disabled = !quote.within
 }
@@ -252,6 +271,7 @@ function sendRequest(form: HTMLFormElement) {
   openModal(`<div class="modal-head success">${modalClose()}<div class="success-icon">${icon('check', 31)}</div>${demoTag()}
     <h2 id="modal-title">სატესტო მოთხოვნა შექმნილია</h2>
     <p><strong>${order.id}</strong> · ${brands[current.brand].name}<br>${escapeHtml(quote.name)} · ${money(quote.cost)} · სატესტო</p>
+    ${current.brand === 'tbilisi' ? cityCampaignSummary(current, form) : ''}
     ${!storageAvailable ? '<p>ბრაუზერის შენახვა მიუწვდომელია. ჩანაწერი ხელმისაწვდომია გვერდის განახლებამდე.</p>' : ''}
     <div class="form-end"><a class="button primary" href="${requestDestination(order)}" data-close>მოთხოვნის ნახვა პანელში ${icon('arrows', 17)}</a><button type="button" class="button button-outline" data-export="${order.id}">JSON ჩამოტვირთვა</button></div>
   </div>`)
@@ -477,11 +497,12 @@ function render(force = false) {
     }
     selectedBrand = brand
     document.body.dataset.theme = brand
-    document.title = brands[brand].name + ' · სადემონსტრაციო ეთერი'
+    document.title = brands[brand].name + (brand === 'tbilisi' ? ' FM 93.5 · თბილისის დღიური' : ' · სადემონსტრაციო ეთერი')
     if (view === 'article' && changed && articlesFor(brand).some(item => item.id === third)) {
       recordActivity(brand, entry => { entry.views[third] = (entry.views[third] ?? 0) + 1 })
     }
-    root.innerHTML = view === 'article' ? articlePage(brand, third) : view === 'advertise' ? offerPage(brand) : publicPage(brand)
+    root.innerHTML = view === 'article' ? articlePage(brand, third) : view === 'advertise' ? offerPage(brand) : brand === 'tbilisi' ? cityHome() : publicPage(brand)
+    if (brand === 'tbilisi' && view === 'advertise') renderCityPartnerPreview()
     if (view === 'article') {
       const title = root.querySelector('h1')?.textContent
       if (title) document.title = title + ' · ' + brands[brand].name
@@ -489,15 +510,32 @@ function render(force = false) {
     updatePlayer()
     currentScreen = screen
   }
-  const section = ['news', 'shows', 'schedule'].includes(second) ? root.querySelector<HTMLElement>('#' + second) : null
+  const anchor = brand === 'tbilisi' && view === 'advertise' && third === 'partners' ? third : second
+  const section = ['news', 'shows', 'schedule', 'events', 'engagement', 'partners'].includes(anchor) ? root.querySelector<HTMLElement>('#' + anchor) : null
   if (section) {
     requestAnimationFrame(() => {
       section.tabIndex = -1
       section.focus({ preventScroll: true })
       section.scrollIntoView()
     })
-  } else if (changed || !second) window.scrollTo(0, 0)
+  } else if (changed || !second || (brand === 'tbilisi' && view === 'advertise' && !third)) window.scrollTo(0, 0)
+  if (changed && brand === 'tbilisi' && view !== 'home' && !section) {
+    const heading = root.querySelector('h1')
+    if (heading) {
+      heading.tabIndex = -1
+      heading.focus({ preventScroll: true })
+    }
+  }
 }
+
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || modal.open) return
+  const menu = root.querySelector<HTMLButtonElement>('.mobile-menu[aria-expanded="true"]')
+  if (!menu) return
+  menu.setAttribute('aria-expanded', 'false')
+  root.querySelector('.site-nav')?.classList.remove('open')
+  menu.focus()
+})
 
 document.addEventListener('click', event => {
   const target = (event.target as Element).closest<HTMLElement>('button, a')
@@ -524,6 +562,14 @@ document.addEventListener('click', event => {
   }
   if (d.import !== undefined) root.querySelector<HTMLInputElement>('#request-import')?.click()
   if (d.ad !== undefined) adForm(selectedBrand)
+  if (d.cityShare !== undefined) void shareCityArticle()
+  if (d.cityQuiz === 'city' || d.cityQuiz === 'landmarks') openCityQuiz(d.cityQuiz)
+  if (d.cityCampaign && Object.hasOwn(cityCampaigns, d.cityCampaign)) adForm('tbilisi', d.cityCampaign as keyof typeof cityCampaigns)
+  if (d.cityDay !== undefined) {
+    root.querySelector('[data-city-day][aria-pressed="true"]')?.setAttribute('aria-pressed', 'false')
+    target.setAttribute('aria-pressed', 'true')
+    root.querySelector('#city-event-results')!.innerHTML = cityEventList(d.cityDay)
+  }
   if (d.category !== undefined) {
     root.querySelector('[data-category][aria-pressed="true"]')?.setAttribute('aria-pressed', 'false')
     target.setAttribute('aria-pressed', 'true')
@@ -563,7 +609,7 @@ document.addEventListener('click', event => {
   }
   if (d.show !== undefined) {
     const show = brands[selectedBrand].shows[Number(d.show)]
-    if (show) openModal(`<article class="modal-head story-detail">${modalClose()}<span class="section-note">სამუშაო დღეები · ${show.time}</span><h2 id="modal-title">${show.title}</h2><p>${show.description}</p><button type="button" class="button primary" data-play>ეთერის მოსმენა</button></article>`)
+    if (show) openModal(`<article class="modal-head story-detail">${modalClose()}<span class="section-note">სამუშაო დღეები · ${show.time}${selectedBrand === 'tbilisi' ? ' · ' + cityPresenterRoles[Number(d.show)] : ''}</span><h2 id="modal-title">${show.title}</h2><p>${show.description}</p><button type="button" class="button primary" data-play>ეთერის მოსმენა</button></article>`)
     updatePlayer()
   }
   if (d.partner) {
@@ -619,6 +665,8 @@ async function importRequest(input: HTMLInputElement) {
 
 document.addEventListener('change', event => {
   const target = event.target as HTMLSelectElement
+  if (target.id === 'city-district') refreshDiscovery()
+  if (target.closest('#city-partner-form')) renderCityPartnerPreview()
   if (target.id === 'editor-brand' || target.id === 'editor-article') {
     if (target.id === 'editor-brand') {
       editorBrand = target.value as BrandId
@@ -646,6 +694,7 @@ document.addEventListener('submit', event => {
   const form = event.target as HTMLFormElement
   event.preventDefault()
   const data = new FormData(form)
+  if (form.id === 'city-quiz') scoreCityQuiz(form)
   if (form.id === 'ad-form') sendRequest(form)
   if (form.id === 'quiz-form' || form.id === 'poll-form') {
     const choice = data.get('choice')
