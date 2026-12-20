@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="მედიაჰოლდინგ ჰერეთის ოთხი სადგურის და კომერციული მართვის სადემონსტრაციო ეკოსისტემა.">
+  <meta name="description" content="რადიო თბილისი FM 93.5 — ქალაქის ამბები, რადიო და რეგიონული სარეკლამო დაგეგმვის დემო.">
   <meta name="theme-color" content="#241519">
   <title>რადიო თბილისი · სადემონსტრაციო ეთერი</title>
   <!--
@@ -649,6 +649,168 @@ td small { display: block; font-size: 11px; color: var(--muted); }
 .performance form > p { font-size: 12px; color: var(--muted); }
 @media (max-width: 580px) { .engagement-grid { grid-template-columns: 1fr; } }
 .engagement-section { padding-bottom: 32px; }
+
+[data-theme="tbilisi"] {
+  --paper: #10171d;
+  --surface: #172229;
+  --mast: #121d23;
+  --soft: #1c2a32;
+  --ink: #f2f7f5;
+  --muted: #bac9c9;
+  --line: #3a4d54;
+  --accent: #b9ed8f;
+  --accent-ink: #c7f2a8;
+  --accent-soft: #24372b;
+  --on-accent: #152119;
+  --net: #0b1216;
+  --net-ink: #c5d1d3;
+  --player: #0d191c;
+  --player-muted: #b9ed8f;
+  --card-radius: 5px;
+}
+[data-theme="tbilisi"] .station-inner { min-height: 70px; }
+[data-theme="tbilisi"] .station-brand small { color: var(--accent-ink); font-size: 13px; font-weight: 700; }
+[data-theme="tbilisi"] .station-ad { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+[data-theme="tbilisi"] .station-ad:hover { background: #d8f8c2; }
+[data-theme="tbilisi"] .mark-tbilisi { background: var(--accent); color: var(--on-accent); }
+.city-label { display: block; color: var(--accent-ink); font-size: 12px; line-height: 1.45; font-weight: 700; }
+
+.city-onair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto; gap: 10px 22px; align-items: center; margin-block: 18px 24px; padding: 11px 16px; background: var(--surface); border-inline-start: 3px solid var(--accent); }
+.city-onair strong { display: block; margin-top: 4px; font-size: 16px; line-height: 1.45; }
+.city-onair .text-link { min-height: 44px; }
+.city-onair .button { min-width: 155px; }
+.city-front { padding-bottom: 24px; }
+.city-front h1 { font: 700 clamp(27px, 4.5vw, 53px)/1.18 var(--sans); letter-spacing: -.025em; }
+.city-front .section-title { border-bottom-color: var(--accent); }
+.city-front-grid { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 16px; }
+[data-theme="tbilisi"] .story-body { grid-template-columns: minmax(0, 1fr) auto; }
+[data-theme="tbilisi"] .story-title { overflow-wrap: anywhere; }
+.city-lead .story-image { aspect-ratio: 2.4; }
+.city-lead .story-body { padding: clamp(12px, 2.3vw, 24px); }
+.city-lead .story-title { font: 700 clamp(23px, 3.3vw, 42px)/1.24 var(--sans); }
+.city-lead-summary { grid-column: 1 / -1; max-width: 63ch; color: var(--muted); font-size: 15px; margin-top: 5px; }
+.city-featured { display: flex; flex-direction: column; padding: 12px 14px; border: 1px solid var(--line); background: var(--surface); border-radius: var(--card-radius); min-width: 0; }
+.city-featured h2 { font-size: clamp(19px, 2vw, 26px); }
+.city-featured .story { display: grid; grid-template-columns: minmax(75px, 32%) minmax(0, 1fr); align-items: center; flex: 1; gap: 10px; padding-block: 10px; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.city-featured .story:first-of-type { margin-top: 8px; }
+.city-featured .story-image { aspect-ratio: 1.22; border-radius: 3px; }
+.city-featured .story-title { font-size: clamp(15px, 1.35vw, 19px); line-height: 1.38; }
+.city-featured .story-body { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0; }
+.city-featured .story-icon { display: none; }
+.city-featured .story:hover .story-title { text-decoration: underline; text-underline-offset: 3px; }
+
+.city-ad-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; padding: 14px 18px; border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); background: var(--accent-soft); }
+.city-ad-strip h2 { font-size: clamp(19px, 2.2vw, 27px); }
+.city-ad-strip p { color: var(--muted); }
+.city-news.content-section { padding-block: 28px; }
+.city-news .discovery { display: grid; gap: 10px; }
+.city-discovery-fields { display: flex; flex-wrap: wrap; gap: 9px 12px; }
+.city-news .content-search { min-width: 0; }
+.city-news .category-nav button, .city-calendar .category-nav button { min-height: 44px; }
+.city-news [aria-pressed="true"], .city-calendar [aria-pressed="true"] { border-color: var(--accent-ink); font-weight: 700; }
+.city-calendar { padding-bottom: 28px; }
+.city-event-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0 0; padding: 0; }
+.city-event-list li { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 9px; padding: 11px; border: 1px solid var(--line); background: var(--surface); border-radius: var(--card-radius); }
+.city-event-list time { display: block; color: var(--accent-ink); font-size: 20px; font-weight: 700; }
+.city-event-list li > div:first-child span { font-size: 11px; color: var(--muted); }
+.city-event-list h3 { font-size: 16px; line-height: 1.4; }
+.city-event-list p { margin-top: 3px; color: var(--muted); font-size: 13px; }
+
+[data-theme="tbilisi"] .editorial-page { padding-top: 24px; }
+[data-theme="tbilisi"] .article-detail { max-width: 760px; }
+[data-theme="tbilisi"] .article-detail h1 { line-height: 1.24; }
+[data-theme="tbilisi"] .article-photo { height: auto; }
+.city-article-credits { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 14px; color: var(--muted); font-size: 13px; }
+.city-article-credits .text-link { min-height: 42px; }
+.city-related { margin-top: 28px; }
+
+.city-quiz-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.city-quiz-cards article { display: flex; flex-direction: column; gap: 8px; align-items: start; }
+.city-quiz-cards h3 { flex: 1; font-size: clamp(15px, 1.6vw, 20px); }
+.city-quiz-form { padding: 14px clamp(14px, 4vw, 27px) 21px; }
+.city-quiz-form fieldset { min-width: 0; margin: 0 0 13px; border: 0; padding: 0; }
+.city-quiz-form legend { margin-bottom: 5px; padding: 0; font-weight: 700; }
+.city-quiz-form label { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-block: 4px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 4px; }
+.city-quiz-form label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+[data-theme="tbilisi"] :is(.city-quiz-form, .interaction-card) input[type="radio"] { padding: 0; width: 16px; height: 16px; min-height: 0; margin: 2px 0 0; flex: 0 0 16px; accent-color: var(--accent); }
+.city-quiz-form ol { margin: 0 0 12px; padding-inline-start: 23px; }
+.city-quiz-form li + li { margin-top: 7px; }
+.city-show-list .show-item { min-height: 76px; }
+.city-show-list .city-label { font-size: 11px; }
+.city-archive { margin-top: 13px; padding: 11px 13px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--card-radius); }
+.city-archive p { color: var(--muted); margin-block: 4px 7px; }
+.city-archive audio { display: block; width: min(100%, 340px); }
+
+[data-theme="tbilisi"] .offer-page { padding-top: 23px; }
+[data-theme="tbilisi"] .offer-intro { border-inline-start: 3px solid var(--accent); }
+.city-ad-examples > div:last-child { display: flex; gap: 8px; flex-wrap: wrap; }
+.city-partners > p:first-of-type { max-width: 74ch; }
+.city-partners > p .text-link { display: inline; text-decoration: underline; text-underline-offset: 3px; }
+.city-partner-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 12px; margin-top: 12px; }
+.city-partner-grid > * { padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--card-radius); min-width: 0; }
+.city-partner-grid label { min-width: 0; }
+.city-partner-grid fieldset { min-width: 0; margin: 9px 0 0; padding: 0; border: 0; display: grid; gap: 4px; }
+.city-partner-grid legend { padding: 0; margin-bottom: 5px; }
+.city-partner-preview h3 { color: var(--accent-ink); font-size: 18px; }
+.city-partner-preview p { margin-top: 6px; }
+.city-partner-preview ul { margin: 8px 0 0; padding-inline-start: 21px; }
+.city-partner-preview li + li { margin-top: 4px; }
+#city-audience-note { color: var(--muted); font-size: 11px; font-weight: 400; }
+.city-campaign-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; padding-top: 9px; margin-top: 9px; border-top: 1px solid var(--line); text-align: start; }
+.city-campaign-summary dt { color: var(--muted); font-size: 11px; }
+.city-campaign-summary dd { font-size: 13px; font-weight: 700; }
+
+.city-dock { position: fixed; inset: auto 0 0; z-index: 4; background: var(--player); padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--line); }
+.city-dock .player { min-height: 64px; padding: 6px 0; border: 0; box-shadow: none; }
+.city-dock .play-main { width: 44px; height: 44px; }
+.city-dock .track-status { line-height: 1.3; }
+.city-dock .volume { min-height: 44px; }
+.city-dock .waveform i { animation: none; }
+#app:has(.city-dock) { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+[data-theme="tbilisi"] .notice { bottom: calc(76px + env(safe-area-inset-bottom)); }
+#app:has(.city-dock) :focus-visible { scroll-margin-bottom: 76px; }
+
+@media (max-width: 820px) {
+  .city-front-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .city-featured .story { grid-template-columns: 95px minmax(0, 1fr); }
+  .city-featured .story-image { aspect-ratio: 1.5; }
+}
+@media (max-width: 740px) {
+  [data-theme="tbilisi"] .mobile-menu { display: grid; width: 42px; min-height: 44px; }
+  [data-theme="tbilisi"] .site-nav {
+    display: none; position: absolute; top: 100%; inset-inline: 0; justify-content: center;
+    flex-wrap: wrap; background: var(--mast); padding: 8px 12px; border-bottom: 1px solid var(--line);
+  }
+  [data-theme="tbilisi"] .site-nav.open { display: flex; }
+  [data-theme="tbilisi"] .site-nav a { padding-block: 10px; }
+  .city-dock .player { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 9px; }
+  .city-dock .waveform { display: none; }
+  .city-quiz-cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 580px) {
+  [data-theme="tbilisi"] .network-inner { grid-template-columns: minmax(0, 1fr) auto; }
+  [data-theme="tbilisi"] :is(.network-home, .network-admin) { white-space: normal; }
+  [data-theme="tbilisi"] :is(.network-home, .network-admin) svg { flex-shrink: 0; }
+  [data-theme="tbilisi"] .network-links { flex-wrap: wrap; }
+  [data-theme="tbilisi"] .station-brand { min-width: 0; flex-shrink: 1; }
+  [data-theme="tbilisi"] .station-ad { min-height: 44px; }
+  .city-front .section-title { flex-wrap: wrap; }
+  .city-onair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; padding: 9px; margin-block: 12px 16px; }
+  .city-onair strong { font-size: 13px; }
+  .city-onair .button { min-width: 0; padding-inline: 5px; font-size: 12px; }
+  .city-onair .button svg { flex-shrink: 0; width: 16px; }
+  .city-lead .story-image { aspect-ratio: 1.65; }
+  .city-news .content-search { width: 100%; }
+  .city-news .content-search :is(select, input), .city-partner-grid select { min-width: 0; font-size: 16px; }
+  .city-event-list, .city-partner-grid { grid-template-columns: minmax(0, 1fr); }
+  [data-theme="tbilisi"] .format-option { padding: 10px; }
+  [data-theme="tbilisi"] .ad-preview .waveform i:nth-child(n+14) { display: none; }
+  [data-theme="tbilisi"] .ad-form .fields-grid label:has(select) { grid-column: 1 / -1; }
+  [data-theme="tbilisi"] .ad-form :is(select, input[type="number"]) { min-width: 0; font-size: 16px; }
+  [data-theme="tbilisi"] .quote-title { flex-wrap: wrap; }
+  .city-dock .volume .bare { width: 40px; }
+  .city-dock .volume input { width: clamp(42px, 12vw, 62px); }
+}
 </style>
 </head>
 <body data-theme="tbilisi">
@@ -678,7 +840,7 @@ const brands = {
         weekend: [{ time: '10:00', title: 'შაბათ-კვირა ჰერეთზე', description: 'კვირის ამბები და მუსიკა.' }, { time: '15:00', title: 'კახეთის გზები', description: 'საუბარი მოგზაურობაზე.' }]
     },
     tbilisi: {
-        name: 'რადიო თბილისი', short: 'თბილისი', format: 'FM · ვებრადიო', kicker: 'თბილისის ეთერი',
+        name: 'რადიო თბილისი', short: 'თბილისი', format: 'FM 93.5', kicker: 'თბილისის ეთერი',
         headline: ['ქალაქს თავისი', 'რიტმი აქვს.'],
         intro: 'თბილისის ქუჩები, მუსიკა და ადამიანები, რომლებიც ქალაქის რიტმს ქმნიან.',
         section: 'ქალაქის დღიური', sound: 'თბილისის რიტმი',
@@ -811,10 +973,10 @@ function updateDemo(update) {
     return draft;
 }
 function exportRequest(order) {
-    const { id, created, brand, goal, region, days, budget, channels, quote, advertiser } = order;
+    const { id, created, brand, goal, region, days, budget, channels, quote, advertiser, district, audience, partnerTV } = order;
     return {
         version: 1,
-        request: { id, created, brand, advertiser, goal, region, days, budget, channels, tariff: { name: quote.name, daily: quote.daily } }
+        request: { id, created, brand, advertiser, district, audience, partnerTV, goal, region, days, budget, channels, tariff: { name: quote.name, daily: quote.daily } }
     };
 }
 function validateRequest(value) {
@@ -848,10 +1010,12 @@ function validateRequest(value) {
 }
 const categories = {
     politics: 'პოლიტიკა', society: 'საზოგადოება', sport: 'სპორტი', music: 'მუსიკა',
-    culture: 'კულტურა', pop: 'პოპკულტურა', region: 'რეგიონული ამბები', fun: 'გასართობი'
+    culture: 'კულტურა', pop: 'პოპკულტურა', region: 'რეგიონული ამბები', fun: 'გასართობი',
+    city: 'ქალაქის ამბები', transport: 'ტრანსპორტი', technology: 'ტექნოლოგიები',
+    events: 'ღონისძიებები', history: 'ქალაქის ისტორია'
 };
 const featuredCategories = {
-    hereti: ['region', 'society', 'region'], tbilisi: ['society', 'culture', 'music'],
+    hereti: ['region', 'society', 'region'], tbilisi: ['city', 'culture', 'music'],
     citrus: ['music', 'pop', 'culture'], relax: ['music', 'music', 'culture']
 };
 const extraArticles = {
@@ -861,7 +1025,7 @@ const extraArticles = {
         ['culture', 'ოჯახური არქივის ხმები', 'vine', 'რა ინახება საოჯახო ფოტოალბომებში? რეგიონული ეთერისთვის შემოთავაზებული ფორმატი თითო ფოტოსა და მოგონებას მოკლე ხმოვან ისტორიად აქცევს.']
     ],
     tbilisi: [
-        ['politics', 'ქალაქის ტრანსპორტის არჩევანი', 'tbilisi', 'ურბანული დისკუსიის ეს მონახაზი ადარებს ორი გამოგონილი უბნის საჭიროებებს. განხილვის მაგალითებია ავტობუსის სიხშირე, ფეხით გადაადგილება და უსაფრთხო გადასასვლელები.\n\nეს არის საჯარო დისკუსიის ფორმატის ნიმუში.'],
+        ['transport', 'ქალაქის ტრანსპორტის არჩევანი', 'tbilisi', 'ურბანული დისკუსიის ეს მონახაზი ადარებს ორი გამოგონილი უბნის საჭიროებებს. განხილვის მაგალითებია ავტობუსის სიხშირე, ფეხით გადაადგილება და უსაფრთხო გადასასვლელები.\n\nეს არის საჯარო დისკუსიის ფორმატის ნიმუში.'],
         ['sport', 'სირბილის ურბანული მარშრუტი', 'passage', 'ქალაქის ხმოვანი მარშრუტის ესკიზი ეძებს ადგილებს, სადაც მოძრაობასა და მოსმენას ერთად შეძლებ. მაგალითში წყნარი მონაკვეთები ხიდების და ხალხმრავალი ქუჩების ხმებს ენაცვლება.'],
         ['fun', 'შაბათის ქალაქური ქვიზი', 'passage', 'ქალაქის ამოსაცნობად ხშირად დეტალებიც კმარა. წამყვანი მონაცვლეობით კითხულობს აღწერასა და ხმოვან მინიშნებებს, მსმენელები კი პასუხს სთავაზობენ.']
     ],
@@ -875,12 +1039,32 @@ const extraArticles = {
         ['fun', 'ერთი წუთი გარემოს მოსასმენად', 'relax', 'აირჩიე ერთი ოთახი ან ეზო და ერთმანეთისგან გამოყავი ახლო და შორი ხმები. ამ მცირე ექსპერიმენტისთვის სპეციალური მოწყობილობა არ გჭირდება.']
     ]
 };
+const cityDistricts = ['ვაკე', 'საბურთალო', 'მთაწმინდა', 'გლდანი', 'ისანი', 'სამგორი', 'დიდუბე', 'ჩუღურეთი', 'ნაძალადევი', 'კრწანისი'];
+const cityCategories = ['city', 'culture', 'music', 'sport', 'transport', 'technology', 'events', 'history'];
+const districtStories = [
+    ['culture', 'როგორ შევადგინოთ ვაკის არქიტექტურული მარშრუტი?', 'passage', 'შეარჩიე მოკლე მარშრუტი და დააკვირდი სადარბაზოებს, აივნებსა და ეზოებს. ფოტოებისა და ჩანაწერების მიხედვით შეგიძლია შენობებს შორის მსგავსებები და განსხვავებები დაინახო.'],
+    ['technology', 'საბურთალოს ციფრული ხმოვანი რუკა', 'studio', 'ხმოვანი რუკისთვის საკმარისია მოკლე ჩანაწერი, მდებარეობა და დრო. საცდელი სიუჟეტი გვთავაზობს რამდენიმე ჩანაწერის შედარებას დილასა და საღამოს.'],
+    ['history', 'მთაწმინდაზე ფუნიკულიორის კვალდაკვალ', 'tbilisi', 'თბილისის ფუნიკულიორი ქალაქის ქვედა ნაწილს მთაწმინდასთან აკავშირებს. მარშრუტი ქალაქის რელიეფისა და ისტორიული ტრანსპორტის გასაცნობად გამოდგება.'],
+    ['sport', 'გლდანში სარბენი მარშრუტის დაგეგმვა', 'passage', 'სარბენად მოსახერხებელი გზა შეაფასე ზედაპირის, განათებისა და გადასასვლელების მიხედვით. დაიწყე მოკლე მანძილით და გაითვალისწინე დასვენების ადგილები.'],
+    ['city', 'ისნის უბნის აუდიოდღიური', 'studio', 'სადემონსტრაციო დღიურში უბნის დილას სამი ხმით ვყვებით: ქუჩის მოძრაობით, ნაბიჯებითა და ეზოს ფონით. სხვადასხვა დროს ჩაწერილი ხმები ერთმანეთს შეადარე.'],
+    ['transport', 'სამგორის მგზავრობის დაგეგმვა', 'passage', 'მგზავრობის დაგეგმვისას შეადარე ფეხით გასავლელი გზა და გადაჯდომების რაოდენობა. მარშრუტის შერჩევამდე გადაამოწმე საზოგადოებრივი ტრანსპორტის განრიგი.'],
+    ['events', 'როგორ დავგეგმოთ ბაზრობის პროგრამა დიდუბეში?', 'passage', 'ეს გამოგონილი ღონისძიების სცენარი აერთიანებს მცირე გამოფენას, მოკლე საუბარსა და ადგილობრივი ხელოსნების სადემონსტრაციო დახლებს.'],
+    ['music', 'ჩუღურეთის ხმებიდან მუსიკამდე', 'vinyl', 'ქუჩის რიტმი, საუბარი და მუსიკა ქალაქის ხმის ნაწილია. საცდელი პლეილისტისთვის შეარჩიე სამი ჩანაწერი, რომლებიც ერთ სივრცეს სხვადასხვა განწყობით აღწერს.'],
+    ['history', 'ნაძალადევის სარკინიგზო მეხსიერება', 'passage', 'უბნის ისტორიის შესასწავლად შეადარე ძველი რუკები, ფოტოები და ქალაქის ტრანსპორტის მარშრუტები. დააკვირდი, როგორ იცვლებოდა ქუჩების ქსელი რკინიგზის მიმდებარედ.'],
+    ['city', 'კრწანისის საფეხმავლო დღიური', 'tbilisi', 'ამ საცდელ მარშრუტში გასეირნება იწყება ხალხმრავალ ქუჩაზე და მთავრდება შედარებით წყნარ მონაკვეთზე. ჩანაწერებში მონიშნე გადასასვლელები და მოსასვენებელი ადგილები.']
+];
+const districtStoryId = (index) => 'tbilisi-city' + String(index + 1).padStart(4, '0');
+const cityMetadata = new Map([...districtStories.map((_, i) => districtStoryId(i)), ...Array.from({ length: 6 }, (_, i) => 'tbilisi-' + (i + 1))]
+    .map((id, i) => [id, { district: cityDistricts[i], publishedAt: new Date(Date.UTC(2025, 5, 13, 15 - i)).toISOString() }]));
 const seedArticles = brandIds.flatMap(brand => [
     ...brands[brand].cards.map((card, i) => ({
         id: brand + '-' + (i + 1), brand, category: featuredCategories[brand][i],
         title: card.title, image: card.image, body: card.description, published: true
     })),
-    ...extraArticles[brand].map(([category, title, image, body], i) => ({ id: brand + '-' + (i + 4), brand, category, title, image, body, published: true }))
+    ...extraArticles[brand].map(([category, title, image, body], i) => ({ id: brand + '-' + (i + 4), brand, category, title, image, body, published: true })),
+    ...(brand === 'tbilisi' ? districtStories.map(([category, title, image, body], i) => ({
+        id: districtStoryId(i), brand, category, title, image, body, published: true
+    })) : [])
 ]);
 const articleHref = (article) => '#' + article.brand + '/article/' + article.id;
 function articlesFor(brand, published = true) {
@@ -947,7 +1131,7 @@ function transferArticle(value) {
         return;
     if (typeof title !== 'string' || !title.trim() || title.length > 90 || typeof body !== 'string' || !body.trim() || body.length > 1600)
         return;
-    if (!image || ![brand, ...brands[brand].cards.map(card => card.image), ...extraArticles[brand].map(item => item[3])].includes(image) || typeof published !== 'boolean')
+    if (!image || !(image === brand || seedArticles.some(article => article.brand === brand && article.image === image)) || typeof published !== 'boolean')
         return;
     return { id, brand, category, title: title.trim(), body: body.trim(), image, published };
 }
@@ -962,7 +1146,6 @@ function saveArticle(article) {
 }
 const audienceDemo = {
     hereti: ['18 400', 'კახეთი · საგარეჯო და ლაგოდეხი', '48%'],
-    tbilisi: ['32 600', 'თბილისი · ქალაქის აუდიტორია', '54%'],
     citrus: ['15 200', 'საქართველო · ციფრული აუდიტორია', '72%'],
     relax: ['9 800', 'საქართველო · ციფრული აუდიტორია', '64%']
 };
@@ -971,28 +1154,37 @@ const adFormats = [
     ['audio', 'აუდიორგოლი', 'მოკლე რგოლი FM ეთერში ან ვებრადიოში. ანგარიშში აისახება განთავსებების რაოდენობა.'],
     ['sponsor', 'სპონსორობა', 'ბრენდის მოხსენიება გადაცემაში და სადემონსტრაციო ბარათი პროგრამის გვერდზე.']
 ];
-function storyCard(card) {
-    return `<a class="story" href="${articleHref(card)}">
-    <span class="story-image"><img src="${image(card.image)}" alt="" loading="lazy" width="480" height="303"></span>
-    <span class="story-body"><span class="eyebrow">${categories[card.category]}</span><span class="story-title">${escapeHtml(card.title)}</span><span class="story-icon">${icon('diagonal', 18)}</span></span>
+function storyCard(card, lead = false) {
+    const district = cityMetadata.get(card.id)?.district;
+    return `<a class="story${lead ? ' city-lead' : ''}" href="${articleHref(card)}">
+    <span class="story-image"><img src="${image(card.image)}" alt="" ${lead ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'} width="480" height="303"></span>
+    <span class="story-body"><span class="eyebrow">${categories[card.category]}${district ? ' · ' + district : ''}</span><span class="story-title">${escapeHtml(card.title)}</span><span class="story-icon">${icon('diagonal', 18)}</span>
+      ${lead ? `<span class="city-lead-summary">${escapeHtml(card.body.split('\n')[0])}</span>` : ''}</span>
   </a>`;
 }
 function discovery(brand) {
     const cards = articlesFor(brand);
-    const available = Array.from(new Set(cards.map(card => card.category)));
+    const available = brand === 'tbilisi' ? cityCategories : Array.from(new Set(cards.map(card => card.category)));
     return `<div class="discovery"><div class="category-nav" role="group" aria-label="კონტენტის კატეგორიები">
     <button type="button" data-category="" aria-pressed="true">ყველა</button>
     ${available.map(category => `<button type="button" data-category="${category}" aria-pressed="false">${categories[category]}</button>`).join('')}
-    </div><label class="content-search"><span>მოძებნე სტატია ან გადაცემა</span><input id="content-search" type="search" placeholder="მაგ., მუსიკა" autocomplete="off"></label></div>
+    </div><div class="city-discovery-fields">
+      ${brand === 'tbilisi' ? `<label class="content-search"><span>რაიონი</span><select id="city-district">${option('', 'ყველა რაიონი')}${cityDistricts.map(name => option(name)).join('')}</select></label>` : ''}
+      <label class="content-search"><span>მოძებნე სტატია ან გადაცემა</span><input id="content-search" type="search" placeholder="მაგ., მუსიკა" autocomplete="off"></label></div></div>
     <div id="discover-results">${discoverResults(brand, '', '')}</div>`;
 }
-function discoverResults(brand, category, query) {
+function discoverResults(brand, category, query, district = '') {
     const search = query.trim().toLocaleLowerCase('ka');
-    const articles = articlesFor(brand).filter(card => (!category || card.category === category) && `${card.title} ${categories[card.category]} ${card.body}`.toLocaleLowerCase('ka').includes(search));
-    const shows = search && !category ? brands[brand].shows.map((show, i) => ({ show, i })).filter(({ show }) => `${show.title} ${show.description}`.toLocaleLowerCase('ka').includes(search)) : [];
-    return `${articles.length ? `<div class="story-grid">${(category || search ? articles : articles.slice(0, 3)).map(storyCard).join('')}</div>` : ''}${shows.length ? `<div class="show-list search-shows"><h3>გადაცემები</h3>${shows.map(({ show, i }) => `<button type="button" class="show-item" data-show="${i}"><span class="show-icon">${icon('radio', 20)}</span><span><b>${show.title}</b><small>${show.description}</small></span>${icon('diagonal', 17)}</button>`).join('')}</div>` : ''}
+    const articles = articlesFor(brand).filter(card => {
+        const place = cityMetadata.get(card.id)?.district ?? '';
+        return (!category || card.category === category) && (!district || place === district) &&
+            `${card.title} ${categories[card.category]} ${card.body} ${place}`.toLocaleLowerCase('ka').includes(search);
+    });
+    const filtered = Boolean(category || search || district);
+    const shows = search && !category && !district ? brands[brand].shows.map((show, i) => ({ show, i })).filter(({ show }) => `${show.title} ${show.description}`.toLocaleLowerCase('ka').includes(search)) : [];
+    return `${articles.length ? `<div class="story-grid">${(filtered ? articles : articles.slice(0, 3)).map(card => storyCard(card)).join('')}</div>` : ''}${shows.length ? `<div class="show-list search-shows"><h3>გადაცემები</h3>${shows.map(({ show, i }) => `<button type="button" class="show-item" data-show="${i}"><span class="show-icon">${icon('radio', 20)}</span><span><b>${show.title}</b><small>${show.description}</small></span>${icon('diagonal', 17)}</button>`).join('')}</div>` : ''}
     ${articles.length || shows.length ? '' : '<p class="empty" role="status">ამ ძიებით მასალა ვერ მოიძებნა.</p>'}
-    ${articles.length > 3 && !category && !search ? '<button type="button" class="text-link more-content" data-all-content>ყველა მასალის ნახვა →</button>' : ''}`;
+    ${articles.length > 3 && !filtered ? '<button type="button" class="text-link more-content" data-all-content>ყველა მასალის ნახვა →</button>' : ''}`;
 }
 function refreshDiscovery(showAll = false) {
     const target = root.querySelector('#discover-results');
@@ -1000,37 +1192,43 @@ function refreshDiscovery(showAll = false) {
         return;
     const category = root.querySelector('[data-category][aria-pressed="true"]')?.dataset.category ?? '';
     const query = root.querySelector('#content-search')?.value ?? '';
-    target.innerHTML = showAll ? `<div class="story-grid">${articlesFor(selectedBrand).map(storyCard).join('')}</div>` : discoverResults(selectedBrand, category, query);
+    const district = root.querySelector('#city-district')?.value ?? '';
+    target.innerHTML = showAll ? `<div class="story-grid">${articlesFor(selectedBrand).map(card => storyCard(card)).join('')}</div>` : discoverResults(selectedBrand, category, query, district);
 }
 function articlePage(brand, id) {
     const article = articlesFor(brand).find(card => card.id === id);
     return `${publicHeader(brand)}<main id="main">
-    <div class="shell subpage-player">${player(brand)}</div><div class="shell editorial-page">
+    ${brand === 'tbilisi' ? '' : `<div class="shell subpage-player">${player(brand)}</div>`}<div class="shell editorial-page">
     <a class="text-link" href="#${brand}/news">${icon('back', 16)} კონტენტზე დაბრუნება</a>
     ${article ? `<article class="article-detail">
-      <div class="article-meta"><span class="eyebrow">${categories[article.category]}</span><span class="section-note">სადემონსტრაციო მასალა</span></div>
+      <div class="article-meta"><span class="eyebrow">${categories[article.category]}</span>${cityMetadata.get(article.id)?.district ? `<span>${cityMetadata.get(article.id).district}</span>` : ''}<span class="section-note">სადემონსტრაციო მასალა</span></div>
       <h1>${escapeHtml(article.title)}</h1>
-      <img class="article-photo" src="${image(article.image)}" alt="">
+      ${brand === 'tbilisi' ? cityArticleCredits(article) : ''}
+      <img class="article-photo" src="${image(article.image)}" alt="" width="960" height="440">
       ${article.body.split(/\n+/).filter(Boolean).map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('')}
-    </article>` : '<p class="empty">მასალა ვერ მოიძებნა.</p>'}</div></main>${bottom(brand)}`;
+    </article>${brand === 'tbilisi' ? relatedCityArticles(article) : ''}` : '<p class="empty">მასალა ვერ მოიძებნა.</p>'}</div></main>${bottom(brand)}${brand === 'tbilisi' ? cityDock() : ''}`;
 }
 function offerPage(brand) {
-    const [listeners, coverage, digitalShare] = audienceDemo[brand];
     return `${publicHeader(brand)}<main id="main">
-    <div class="shell subpage-player">${player(brand)}</div>
+    ${brand === 'tbilisi' ? '' : `<div class="shell subpage-player">${player(brand)}</div>`}
     <section class="shell offer-page">
       <div class="offer-intro"><div>${demoTag()}<h1>სარეკლამო შეთავაზება</h1>
-      <p>დაგეგმე კამპანია ერთი სადგურიდან და შეარჩიე შესაბამისი FM ან ციფრული განთავსება ჰერეთის ქსელში. ბიუჯეტსა და სატესტო ღირებულებას მოთხოვნის გაგზავნამდე ნახავ.</p></div>
+      <p>${brand === 'tbilisi' ? 'დაგეგმე კამპანია რადიო თბილისზე FM 93.5 და ციფრულ არხებში. შეადარე რეგიონული შესაძლებლობები და გამოთვალე ილუსტრაციული ფასი.' : 'დაგეგმე კამპანია ერთი სადგურიდან და შეარჩიე შესაბამისი FM ან ციფრული განთავსება ჰერეთის ქსელში. ბიუჯეტსა და სატესტო ღირებულებას მოთხოვნის გაგზავნამდე ნახავ.'}</p></div>
       <button class="button primary" type="button" data-ad>კამპანიის აწყობა ${icon('arrows', 17)}</button></div>
-      <section aria-labelledby="audience-title"><div class="section-title"><h2 id="audience-title">აუდიტორია და დაფარვა</h2><span class="section-note">ილუსტრაციული მონაცემები</span></div>
-      <div class="offer-metrics"><div><strong>${listeners}</strong><span>კვირის მოდელირებული მსმენელი</span></div><div><strong>${digitalShare}</strong><span>ციფრული მოსმენის მაგალითი</span></div><div><strong>${coverage}</strong><span>დაფარვის სცენარი</span></div></div></section>
+      ${brand === 'tbilisi' ? cityCampaignExamples() + cityPartnerNetwork() : illustrativeAudience(brand)}
       <section aria-labelledby="formats-title"><div class="section-title"><h2 id="formats-title">ფორმატები და წინასწარი დათვალიერება</h2></div>
       <div class="format-grid">${adFormats.map(([key, label, info], i) => `<button class="format-option" type="button" data-format="${key}" aria-pressed="${i === 0}"><b>${label}</b><span>${info}</span></button>`).join('')}</div>
       <div id="format-preview">${formatPreview(brand, 'banner')}</div></section>
       <section aria-labelledby="measure-title"><div class="section-title"><h2 id="measure-title">როგორ გაიზომება კამპანია</h2><span class="section-note">სატესტო მაგალითი</span></div>
-      <div class="offer-metrics"><div><strong>12 000</strong><span>ჩვენება</span></div><div><strong>240</strong><span>დაწკაპება</span></div><div><strong>2%</strong><span>დაწკაპების მაჩვენებელი</span></div></div>
+      ${brand === 'tbilisi' ? '' : '<div class="offer-metrics"><div><strong>12 000</strong><span>ჩვენება</span></div><div><strong>240</strong><span>დაწკაპება</span></div><div><strong>2%</strong><span>დაწკაპების მაჩვენებელი</span></div></div>'}
       <p class="dash-note">FM კამპანიის ანგარიში მოიცავს დაგეგმილ და ეთერში გასულ რგოლებს. ციფრულ ანგარიშში აისახება ჩვენებები, დაწკაპებები და მათი თანაფარდობა.</p></section>
-    </section></main>${bottom(brand)}`;
+      ${brand === 'tbilisi' ? `<a class="text-link" href="${deployment.managerUrl}">Hereti Ads Manager ${icon('diagonal', 15)}</a>` : ''}
+    </section></main>${bottom(brand)}${brand === 'tbilisi' ? cityDock() : ''}`;
+}
+function illustrativeAudience(brand) {
+    const [listeners, coverage, digitalShare] = audienceDemo[brand];
+    return `<section aria-labelledby="audience-title"><div class="section-title"><h2 id="audience-title">აუდიტორია და დაფარვა</h2><span class="section-note">ილუსტრაციული მონაცემები</span></div>
+      <div class="offer-metrics"><div><strong>${listeners}</strong><span>კვირის მოდელირებული მსმენელი</span></div><div><strong>${digitalShare}</strong><span>ციფრული მოსმენის მაგალითი</span></div><div><strong>${coverage}</strong><span>დაფარვის სცენარი</span></div></div></section>`;
 }
 function formatPreview(brand, format) {
     const label = adFormats.find(([key]) => key === format)?.[1] ?? adFormats[0][1];
@@ -1045,13 +1243,226 @@ function engagementSection(brand) {
     return `<div class="section-title"><h2>პოპულარული მასალები</h2><span class="section-note">${Object.values(activity.views).some(Boolean) ? 'ამ ბრაუზერში გახსნების მიხედვით' : 'სარედაქციო შერჩევა · დემო'}</span></div>
     <ol class="popular-list">${popular.map(article => `<li><a class="text-link" href="${articleHref(article)}">${escapeHtml(article.title)} ${icon('diagonal', 14)}</a>${activity.views[article.id] ? `<small>${activity.views[article.id]} გახსნა</small>` : ''}</li>`).join('')}</ol>
     <div class="engagement-grid">
-      <form class="interaction-card" id="quiz-form"><h3>ქვიზი</h3><fieldset><legend>${data.question}</legend>
+      ${brand === 'tbilisi' ? cityQuizCards() : `<form class="interaction-card" id="quiz-form"><h3>ქვიზი</h3><fieldset><legend>${data.question}</legend>
         ${data.answers.map((answer, i) => `<label><input type="radio" name="choice" value="${i}" required ${activity.quiz === i ? 'checked' : ''} ${activity.quiz !== undefined ? 'disabled' : ''}> ${answer}</label>`).join('')}</fieldset>
-        ${activity.quiz === undefined ? '<button class="button button-outline" type="submit">პასუხის შემოწმება</button>' : `<p role="status"><strong>${activity.quiz === data.correct ? 'სწორია.' : 'სხვა პასუხია სწორი.'}</strong> ${data.reason}</p>`}</form>
+        ${activity.quiz === undefined ? '<button class="button button-outline" type="submit">პასუხის შემოწმება</button>' : `<p role="status"><strong>${activity.quiz === data.correct ? 'სწორია.' : 'სხვა პასუხია სწორი.'}</strong> ${data.reason}</p>`}</form>`}
       <form class="interaction-card" id="poll-form"><h3>გამოკითხვა</h3><fieldset><legend>${data.poll}</legend>
         ${data.choices.map((answer, i) => `<label><input type="radio" name="choice" value="${i}" required ${activity.vote === i ? 'checked' : ''} ${activity.vote !== undefined ? 'disabled' : ''}> ${answer}</label>`).join('')}</fieldset>
         ${activity.vote === undefined ? '<button class="button button-outline" type="submit">ხმის მიცემა</button>' : `<p role="status"><strong>ხმა ჩათვლილია.</strong> ამ ბრაუზერის არჩევანი — ${data.choices[activity.vote]}.</p>`}</form>
     </div>`;
+}
+const cityClock = new Intl.DateTimeFormat('en-GB', {
+    weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Tbilisi'
+});
+const cityDate = new Intl.DateTimeFormat('en-GB', {
+    year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'Asia/Tbilisi'
+});
+function cityProgramme(now = new Date()) {
+    const clock = cityClock.formatToParts(now);
+    const weekday = clock.find(part => part.type === 'weekday')?.value;
+    const time = clock.find(part => part.type === 'hour')?.value + ':' + clock.find(part => part.type === 'minute')?.value;
+    const brand = brands.tbilisi;
+    const shows = weekday === 'Sat' || weekday === 'Sun' ? brand.weekend : brand.shows;
+    const todayNext = shows.find(show => show.time > time);
+    return {
+        current: shows.filter(show => show.time <= time).at(-1)?.title ?? brand.sound,
+        next: todayNext ?? ((weekday === 'Fri' || weekday === 'Sat') ? brand.weekend[0] : brand.shows[0]),
+        tomorrow: !todayNext
+    };
+}
+function cityProgrammeStrip() {
+    const { current, next, tomorrow } = cityProgramme();
+    return '<section class="shell city-onair" aria-label="სადემონსტრაციო პროგრამა">' +
+        '<div><span class="city-label">პროგრამა ახლა · დემო</span><strong>' + current + '</strong></div>' +
+        '<div><span class="city-label">' + (tomorrow ? 'ხვალ' : 'შემდეგ') + ' · ' + next.time + '</span><strong>' + next.title + '</strong></div>' +
+        '<a class="text-link" href="#tbilisi/schedule">განრიგი ' + icon('arrows', 15) + '</a>' +
+        '<button class="button primary" type="button" data-play>' + icon('play', 18) + ' დემოს მოსმენა</button></section>';
+}
+function cityDock() {
+    return '<aside class="city-dock" aria-label="რადიო თბილისი FM 93.5, დემო პლეერი"><div class="shell">' + player('tbilisi') + '</div></aside>';
+}
+function cityArticleCredits(article) {
+    const meta = cityMetadata.get(article.id);
+    const minutes = Math.max(1, Math.ceil(article.body.trim().split(/\s+/).length / 180));
+    let publication = '';
+    if (meta) {
+        const instant = Date.parse(meta.publishedAt);
+        const dateParts = cityDate.formatToParts(instant);
+        const timeParts = cityClock.formatToParts(instant);
+        const dateValue = (key) => dateParts.find(part => part.type === key)?.value;
+        const timeValue = (key) => timeParts.find(part => part.type === key)?.value;
+        publication = '<time datetime="' + meta.publishedAt + '">' + dateValue('day') + ' ' +
+            months[Number(dateValue('month')) - 1] + ' ' + dateValue('year') + ' · ' +
+            timeValue('hour') + ':' + timeValue('minute') + '</time><span>სადემონსტრაციო რედაქცია</span>';
+    }
+    return '<div class="city-article-credits">' + publication + '<span>' + minutes +
+        ' წთ საკითხავი</span><button class="text-link" type="button" data-city-share>ბმულის კოპირება</button></div>';
+}
+async function shareCityArticle() {
+    const url = location.href;
+    try {
+        await navigator.clipboard.writeText(url);
+        showNotice('სტატიის ბმული დაკოპირდა.');
+    }
+    catch {
+        openModal('<div class="modal-head">' + modalClose() + '<h2 id="modal-title">სტატიის ბმული</h2>' +
+            '<label for="city-article-url">დააკოპირე ბმული</label><input id="city-article-url" readonly value="' +
+            escapeHtml(url) + '"></div>');
+        modal.querySelector('#city-article-url')?.select();
+    }
+}
+function relatedCityArticles(article) {
+    const district = cityMetadata.get(article.id)?.district;
+    const score = (candidate) => Number(candidate.category === article.category) +
+        2 * Number(Boolean(district && cityMetadata.get(candidate.id)?.district === district));
+    const related = articlesFor('tbilisi').filter(card => card.id !== article.id).sort((a, b) => score(b) - score(a)).slice(0, 3);
+    return related.length ? '<section class="city-related"><div class="section-title"><h2>მსგავსი მასალები</h2></div><div class="story-grid">' +
+        related.map(card => storyCard(card)).join('') + '</div></section>' : '';
+}
+const cityEventDays = ['ორშაბათი', 'ოთხშაბათი', 'პარასკევი', 'შაბათი'];
+const cityEvents = [
+    [0, '18:00', 'საბურთალო', 'ხმოვანი რუკის სახელოსნო', 'საცდელი პროგრამა ქალაქის ხმების ჩასაწერად.'],
+    [1, '19:00', 'ჩუღურეთი', 'ვინილის მოსმენის საღამო', 'სადემონსტრაციო შეხვედრა მუსიკალური ალბომების გასაცნობად.'],
+    [2, '17:30', 'დიდუბე', 'ადგილობრივი დიზაინის გამოფენა', 'გამოგონილი პროგრამა მცირე სახელოსნოების ნამუშევრებისთვის.'],
+    [3, '11:00', 'მთაწმინდა', 'არქიტექტურული გასეირნება', 'სადემონსტრაციო მარშრუტი ძველი ქუჩების გასაცნობად.'],
+    [3, '16:00', 'გლდანი', 'სამეზობლო სპორტის დღე', 'საცდელი პროგრამა გუნდური თამაშებისთვის.']
+];
+function cityEventList(day) {
+    return '<ul class="city-event-list">' + cityEvents.filter(event => day === '' || String(event[0]) === day)
+        .map(([index, time, district, title, summary]) => '<li><div><time datetime="' + time + '">' + time +
+        '</time><span>' + cityEventDays[index] + '</span></div><div><span class="eyebrow">' + district +
+        '</span><h3>' + title + '</h3><p>' + summary + '</p></div></li>').join('') + '</ul>';
+}
+function cityCalendar() {
+    return '<section class="shell city-calendar" id="events" aria-labelledby="city-events-title">' +
+        '<div class="section-title"><h2 id="city-events-title">ქალაქის კალენდარი</h2><span class="section-note">სადემონსტრაციო კვირა</span></div>' +
+        '<div class="category-nav" role="group" aria-label="კალენდრის დღეები">' +
+        '<button type="button" data-city-day="" aria-pressed="true">ყველა დღე</button>' +
+        cityEventDays.map((day, i) => '<button type="button" data-city-day="' + i + '" aria-pressed="false">' + day + '</button>').join('') +
+        '</div><div id="city-event-results" aria-live="polite">' + cityEventList('') + '</div></section>';
+}
+const cityPresenterRoles = ['დილის წამყვანი', 'კულტურის მიმომხილველი', 'ქალაქის მიმომხილველი', 'მუსიკალური რედაქტორი'];
+function cityHome() {
+    const cards = articlesFor('tbilisi');
+    const lead = cards.find(card => card.id === 'tbilisi-1') ?? cards[0];
+    const features = ['tbilisi-city0003', 'tbilisi-city0008', 'tbilisi-city0002'].flatMap(id => cards.find(card => card.id === id && card !== lead) ?? []);
+    return publicHeader('tbilisi') + '<main id="main" class="city-home">' + cityProgrammeStrip() +
+        '<section class="shell city-front" aria-labelledby="city-front-title"><div class="section-title"><h1 id="city-front-title">თბილისის დღიური</h1>' +
+        '<span class="section-note">სადემონსტრაციო მასალები</span></div>' +
+        '<div class="city-front-grid">' + (lead ? storyCard(lead, true) : '<p class="empty">მასალები ჯერ არ არის.</p>') +
+        '<section class="city-featured"><h2>ქალაქის რჩეული</h2>' +
+        features.map(card => storyCard(card)).join('') + '</section></div></section>' +
+        '<aside class="shell city-ad-strip" aria-label="სადემონსტრაციო რეკლამა"><div><span class="city-label">რეკლამა · დემო</span>' +
+        '<h2>რეკლამა თბილისსა და რეგიონებში</h2><p>FM, ციფრული და პარტნიორი ტელევიზიის განთავსების მაგალითები.</p></div>' +
+        '<a class="button button-outline" href="#tbilisi/advertise/partners">რეგიონული შესაძლებლობები ' + icon('arrows', 16) + '</a></aside>' +
+        '<section class="shell content-section city-news" id="news"><div class="section-title"><h2>ქალაქის ამბები</h2></div>' + discovery('tbilisi') + '</section>' +
+        cityCalendar() + '<section class="shell engagement-section city-engagement" id="engagement">' + engagementSection('tbilisi') + '</section>' +
+        broadcasting('tbilisi') + '</main>' + bottom('tbilisi') + cityDock();
+}
+const cityQuizzes = {
+    city: {
+        title: 'რამდენად კარგად იცნობ თბილისს?',
+        questions: [
+            ['რომელი მდინარე კვეთს თბილისს?', ['რიონი', 'მტკვარი', 'ალაზანი'], 1, 'თბილისს მტკვარი კვეთს.'],
+            ['როგორ ეწოდება თბილისის ისტორიულ უბანს, რომელიც გოგირდის აბანოებითაა ცნობილი?', ['აბანოთუბანი', 'დიდუბე', 'საბურთალო'], 0, 'გოგირდის აბანოები აბანოთუბანშია.'],
+            ['სად ადის თბილისის ფუნიკულიორი?', ['ვაკეში', 'გლდანში', 'მთაწმინდაზე'], 2, 'ფუნიკულიორი მთაწმინდაზე ადის.']
+        ]
+    },
+    landmarks: {
+        title: 'გამოიცანი თბილისის ღირსშესანიშნაობა',
+        questions: [
+            ['რომელი ციხესიმაგრე გადაჰყურებს აბანოთუბანს?', ['ნარიყალა', 'ანანური', 'გონიო'], 0, 'ნარიყალა ძველი თბილისის ზემოთ დგას.'],
+            ['რა ჰქვია ხმლითა და თასით გამოსახულ ქანდაკებას?', ['მედეა', 'ქართლის დედა', 'თამარ მეფე'], 1, 'ქართლის დედას ერთ ხელში ხმალი უჭირავს, მეორეში კი თასი.'],
+            ['რომელი ხიდი აკავშირებს ერეკლე II-ის ქუჩის მხარეს რიყესთან?', ['მეტეხის ხიდი', 'ბარათაშვილის ხიდი', 'მშვიდობის ხიდი'], 2, 'მშვიდობის ხიდი მტკვრის ორ ნაპირს საფეხმავლო გზით აკავშირებს.']
+        ]
+    }
+};
+function cityQuizCards() {
+    return '<div class="city-quiz-cards">' + Object.entries(cityQuizzes).map(([id, quiz]) => '<article class="interaction-card">' +
+        '<span class="city-label">ქვიზი · ' + quiz.questions.length + ' კითხვა</span><h3>' + quiz.title + '</h3>' +
+        '<button class="button button-outline" type="button" data-city-quiz="' + id + '">დაწყება ' + icon('arrows', 15) + '</button></article>').join('') + '</div>';
+}
+function openCityQuiz(id) {
+    const quiz = cityQuizzes[id];
+    openModal('<div class="modal-head">' + modalClose() + '<h2 id="modal-title" tabindex="-1">' + quiz.title + '</h2></div>' +
+        '<form id="city-quiz" class="city-quiz-form" data-quiz="' + id + '">' + quiz.questions.map(([question, choices], i) => '<fieldset><legend>' + question + '</legend>' + choices.map((choice, j) => '<label><input type="radio" name="answer-' + i + '" value="' + j + '" required> ' + choice + '</label>').join('') +
+        '</fieldset>').join('') + '<button class="button primary" type="submit">შედეგის ნახვა</button></form>');
+    modal.querySelector('#modal-title')?.focus();
+}
+function scoreCityQuiz(form) {
+    const id = form.dataset.quiz;
+    const quiz = cityQuizzes[id];
+    const data = new FormData(form);
+    const answers = quiz.questions.map((_, i) => data.get('answer-' + i));
+    if (!answers.every(answer => typeof answer === 'string' && /^[0-2]$/.test(answer)))
+        return;
+    const score = quiz.questions.filter(([, , correct], i) => correct === Number(answers[i])).length;
+    recordActivity('tbilisi', activity => { activity.quiz ??= 0; });
+    openModal('<div class="modal-head">' + modalClose() + '<p>' + quiz.title + '</p><h2 id="modal-title" tabindex="-1">' +
+        score + ' / ' + quiz.questions.length + ' სწორი პასუხი</h2></div><div class="city-quiz-form"><ol>' +
+        quiz.questions.map(([, choices, correct, reason], i) => '<li><strong>' + (correct === Number(answers[i]) ? 'სწორია' : 'სწორი პასუხი') +
+            ' · ' + choices[correct] + '</strong><p>' + reason + '</p></li>').join('') + '</ol><button type="button" class="button button-outline" data-city-quiz="' +
+        id + '">თავიდან ცდა</button></div>');
+    modal.querySelector('#modal-title')?.focus();
+}
+const cityPartnerSource = 'https://tbilisifm.ge/?page_id=3017';
+const cityMarkets = {
+    capital: ['თბილისი', 'ადგილობრივი ბიზნესის ან ქალაქის ღონისძიების კამპანიის მაგალითი.'],
+    east: ['კახეთი', 'რეგიონული გაფართოების მაგალითი ადგილობრივი ღონისძიების გარშემო.'],
+    kartli: ['ქვემო ქართლი', 'ადგილობრივი ბიზნესის ცნობადობის კამპანიის მაგალითი.'],
+    west: ['იმერეთი', 'რეგიონული აუდიტორიისთვის ბრენდის გაცნობის მაგალითი.'],
+    coast: ['აჭარა', 'სეზონური ღონისძიების პოპულარიზაციის მაგალითი.']
+};
+const cityFormats = {
+    fm: ['FM აუდიორგოლი', 'აუდიო რგოლი სადგურის სამაუწყებლო ზონაში.'],
+    digital: ['ციფრული განთავსება', 'ვებბანერი და ვებაუდიო შერჩეული აუდიტორიისთვის.'],
+    television: ['პარტნიორი ტელევიზია', 'რეგიონული ტელევიზიის განთავსების მაგალითი. ხელმისაწვდომობა დასადასტურებელია.']
+};
+function cityPartnerNetwork() {
+    return '<section class="city-partners" id="partners" aria-labelledby="city-partners-title">' +
+        '<div class="section-title"><h2 id="city-partners-title">რეგიონული სარეკლამო ქსელი</h2><span class="section-note">სადემონსტრაციო სცენარი</span></div>' +
+        '<p>რადიო თბილისის <a class="text-link" href="' + cityPartnerSource + '">ოფიციალური სარეკლამო გვერდი</a> აღწერს 26 რეგიონულ ტელეკომპანიასთან თანამშრომლობას. ' +
+        'მიმდინარე პარტნიორები და განთავსების ხელმისაწვდომობა დაზუსტებას საჭიროებს.</p>' +
+        '<div class="city-partner-grid"><form id="city-partner-form">' +
+        '<label>სცენარის რეგიონი<select name="market">' + Object.entries(cityMarkets).map(([id, [label]]) => option(id, label)).join('') + '</select></label>' +
+        '<fieldset><legend>კამპანიის ფორმატები</legend>' +
+        Object.entries(cityFormats).map(([id, [label]]) => '<label class="channel-option"><input type="checkbox" name="partner-format" value="' + id + '" checked> ' + label + '</label>').join('') +
+        '</fieldset></form><div id="city-partner-preview" class="city-partner-preview" aria-live="polite"></div></div>' +
+        '<p class="dash-note">Ads Manager-ის მოთხოვნაში შედის FM და ციფრული არხები. ტელევიზიის სცენარი წინასწარი განხილვისთვისაა და ცალკე შეთანხმებას საჭიროებს.</p></section>';
+}
+function renderCityPartnerPreview() {
+    const form = root.querySelector('#city-partner-form');
+    const preview = root.querySelector('#city-partner-preview');
+    if (!form || !preview)
+        return;
+    const data = new FormData(form);
+    const [market, concept] = cityMarkets[data.get('market')];
+    const selected = Object.entries(cityFormats).filter(([id]) => data.getAll('partner-format').includes(id));
+    preview.innerHTML = '<h3>კამპანიის მონახაზი · ' + market + '</h3><p>' + concept + '</p>' +
+        (selected.length ? '<ul>' + selected.map(([, [label, info]]) => '<li><strong>' + label + '</strong> · ' + info + '</li>').join('') + '</ul>' :
+            '<p>აირჩიე ფორმატი კამპანიის მონახაზისთვის.</p>');
+}
+const cityCampaigns = {
+    local: { label: 'ადგილობრივი ბიზნესი', goal: goals[2], region: 'თბილისი' },
+    event: { label: 'ღონისძიება', goal: goals[1], region: 'თბილისი' },
+    awareness: { label: 'ბრენდის ცნობადობა', goal: goals[0], region: 'თბილისი' },
+    expansion: { label: 'რეგიონული გაფართოება', goal: goals[0], region: 'მთელი საქართველო' }
+};
+const cityAudiences = ['ქალაქის ფართო აუდიტორია', 'ადგილობრივი მომხმარებლები', 'კულტურისა და ღონისძიებების აუდიტორია', 'რეგიონული აუდიტორია'];
+const cityCampaignAudience = {
+    local: cityAudiences[1], event: cityAudiences[2], awareness: cityAudiences[0], expansion: cityAudiences[3]
+};
+function cityCampaignExamples() {
+    return '<section class="city-ad-examples"><div class="section-title"><h2>კამპანიის მაგალითები</h2></div><div>' +
+        Object.entries(cityCampaigns).map(([id, campaign]) => '<button class="button button-outline" type="button" data-city-campaign="' +
+            id + '">' + campaign.label + ' ' + icon('arrows', 15) + '</button>').join('') + '</div></section>';
+}
+function cityCampaignSummary(brief) {
+    return '<dl class="city-campaign-summary"><div><dt>მიზანი</dt><dd>' + brief.goal + '</dd></div>' +
+        '<div><dt>სამიზნე რეგიონი</dt><dd>' + brief.region + (brief.district ? ' · ' + brief.district : '') + '</dd></div>' +
+        '<div><dt>სამიზნე აუდიტორია</dt><dd>' + escapeHtml(brief.audience ?? '') + '</dd></div>' +
+        '<div><dt>ვადა და ბიუჯეტი</dt><dd>' + brief.days + ' დღე · ' + money(brief.budget) + '</dd></div>' +
+        '<div><dt>განთავსების არხები</dt><dd>' + brief.channels.map(channel => channelLabels[channel]).join(' + ') + (brief.partnerTV ? ' · პარტნიორი TV (სცენარი)' : '') + '</dd></div></dl>';
 }
 const advertiserLabel = (id) => id ? advertisers[id] : 'დამკვეთი მიუთითებელი';
 let editorBrand = deployment.brand;
@@ -1205,7 +1616,7 @@ function schedule(brand) {
 function player(brand) {
     return `<div class="player" id="player" aria-label="რადიოპლეერი">
     <button type="button" class="play-main" data-play aria-label="მოსმენა">${icon('play', 25)}</button>
-    <div class="track"><span class="track-status"><i></i> სადემონსტრაციო ეთერი</span><strong>${brands[brand].sound}</strong></div>
+    <div class="track"><span class="track-status"><i></i> ${brand === 'tbilisi' ? 'FM 93.5 · დემო აუდიო' : 'სადემონსტრაციო ეთერი'}</span><strong>${brand === 'tbilisi' ? cityProgramme().current : brands[brand].sound}</strong></div>
     ${waveform()}
     <div class="volume"><button class="bare" type="button" data-mute aria-label="ხმის გამორთვა">${icon('volume', 20)}</button><input type="range" min="0" max="100" value="${audio.muted ? 0 : audio.volume * 100}" aria-label="ხმის დონე" id="volume"></div>
   </div>`;
@@ -1215,7 +1626,7 @@ function publicHeader(id) {
     return `${topbar(id)}<header class="station-header"><div class="shell station-inner">
     <a class="station-brand" href="#${id}">${logo(id)} <span><b>${brand.name}</b><small>${brand.format}</small></span></a>
     <nav class="site-nav" id="station-navigation" aria-label="სადგურის მენიუ">
-      <a href="#${id}/news">${id === 'hereti' ? 'სიახლეები' : brand.section}</a><a href="#${id}/shows">გადაცემები</a><a href="#${id}/schedule">განრიგი</a>
+      ${id === 'tbilisi' ? '<a href="#tbilisi/news">ქალაქი</a><a href="#tbilisi/events">კალენდარი</a><a href="#tbilisi/shows">რადიო</a><a href="#tbilisi/engagement">ქვიზები</a>' : `<a href="#${id}/news">${id === 'hereti' ? 'სიახლეები' : brand.section}</a><a href="#${id}/shows">გადაცემები</a><a href="#${id}/schedule">განრიგი</a>`}
     </nav>
     <div class="station-actions"><a class="button button-outline station-ad" href="#${id}/advertise">${icon('ad', 17)} <span>განათავსე რეკლამა</span></a><button type="button" class="bare mobile-menu" data-menu aria-expanded="false" aria-controls="station-navigation" aria-label="მენიუ">${icon('menu')}</button></div>
   </div></header>`;
@@ -1241,20 +1652,27 @@ function publicPage(id) {
       ${discovery(id)}
     </section>
     <section class="shell engagement-section" id="engagement">${engagementSection(id)}</section>
-    <section class="schedule-area"><div class="shell broadcasting-grid">
-      <div id="shows" class="broadcast-shows"><div class="section-title"><h2>გადაცემები</h2></div>
-        <div class="show-list">${brand.shows.map((show, i) => `<button type="button" class="show-item" data-show="${i}"><span class="show-icon">${icon('radio', 20)}</span><span><b>${show.title}</b><small>${show.description}</small></span>${icon('diagonal', 17)}</button>`).join('')}</div>
-      </div>
-      <div id="schedule" class="broadcast-schedule"><div class="section-title"><h2>განრიგი</h2><span class="section-note">თბილისის დრო · დემო</span></div><div id="schedule-content">${schedule(brand)}</div></div>
-    </div></section>
+    ${broadcasting(id)}
     <section class="shell commercial-wrap"><div class="commercial"><div><h2>განათავსე რეკლამა</h2><p>აირჩიე აუდიტორია, არხები და ბიუჯეტი. მიიღე სატესტო შეთავაზება და გააგზავნე მოთხოვნა.</p></div><a class="button primary" href="#${id}/advertise">სარეკლამო შეთავაზება ${icon('arrows', 17)}</a></div></section>
   </main>${bottom(id)}`;
+}
+function broadcasting(id) {
+    const brand = brands[id];
+    return `<section class="schedule-area"><div class="shell broadcasting-grid">
+      <div id="shows" class="broadcast-shows"><div class="section-title"><h2>გადაცემები</h2></div>
+        <div class="show-list${id === 'tbilisi' ? ' city-show-list' : ''}">${brand.shows.map((show, i) => `<button type="button" class="show-item" data-show="${i}"><span class="show-icon">${icon('radio', 20)}</span><span>${id === 'tbilisi' ? `<span class="city-label">${show.time} · ${cityPresenterRoles[i]}</span>` : ''}<b>${show.title}</b><small>${show.description}</small></span>${icon('diagonal', 17)}</button>`).join('')}</div>
+        ${id === 'tbilisi' ? `<section class="city-archive"><h3>აუდიოარქივი</h3><p>თბილისის რიტმი · სადემონსტრაციო ჩანაწერი</p>
+          <audio controls preload="none" src="${assets['audio-tbilisi']}" aria-label="თბილისის რიტმის საცდელი ჩანაწერი"></audio></section>` : ''}
+      </div>
+      <div id="schedule" class="broadcast-schedule"><div class="section-title"><h2>განრიგი</h2><span class="section-note">თბილისის დრო · დემო</span></div><div id="schedule-content">${schedule(brand)}</div></div>
+    </div></section>`;
 }
 function updatePlayer() {
     const playing = audioBrand === selectedBrand && (!audio.paused || audioStarting);
     for (const button of document.querySelectorAll('[data-play]')) {
-        button.innerHTML = icon(playing ? 'pause' : 'play', button.classList.contains('play-main') ? 25 : 18) + (button.classList.contains('play-main') ? '' : `<span>${playing ? 'ეთერის შეჩერება' : 'ეთერის მოსმენა'}</span>`);
-        button.setAttribute('aria-label', playing ? 'ეთერის შეჩერება' : 'ეთერის მოსმენა');
+        const label = selectedBrand === 'tbilisi' ? (playing ? 'დემოს შეჩერება' : 'დემოს მოსმენა') : (playing ? 'ეთერის შეჩერება' : 'ეთერის მოსმენა');
+        button.innerHTML = icon(playing ? 'pause' : 'play', button.classList.contains('play-main') ? 25 : 18) + (button.classList.contains('play-main') ? '' : `<span>${label}</span>`);
+        button.setAttribute('aria-label', label);
         button.setAttribute('aria-pressed', String(playing));
     }
     root.querySelector('.player')?.classList.toggle('playing', playing);
@@ -1299,7 +1717,14 @@ async function togglePlay() {
         }
     }
 }
-audio.addEventListener('play', updatePlayer);
+audio.addEventListener('play', () => {
+    root.querySelector('.city-archive audio')?.pause();
+    updatePlayer();
+});
+root.addEventListener('play', event => {
+    if (event.target instanceof HTMLAudioElement && event.target.closest('.city-archive'))
+        audio.pause();
+}, true);
 audio.addEventListener('pause', updatePlayer);
 audio.addEventListener('volumechange', updatePlayer);
 function openModal(html) {
@@ -1320,20 +1745,28 @@ modal.addEventListener('click', event => {
         modal.close();
 });
 const modalClose = () => `<button type="button" class="bare modal-close" data-close aria-label="დახურვა">${icon('close')}</button>`;
-function adForm(brand) {
+function adForm(brand, campaign) {
     brief = defaultBrief(brand);
+    const selectedDistrict = root.querySelector('#city-district')?.value;
+    if (campaign && brand === 'tbilisi') {
+        brief.goal = cityCampaigns[campaign].goal;
+        brief.region = cityCampaigns[campaign].region;
+    }
     openModal(`<div class="modal-head">${modalClose()}${demoTag()}<h2 id="modal-title">განათავსე რეკლამა</h2><p>მოთხოვნის წყარო — <strong>${brands[brand].name}</strong></p></div>
   <form id="ad-form" class="ad-form">
     <div class="fields-grid">
       <label>სატესტო დამკვეთი<select name="advertiser">${Object.entries(advertisers).map(([id, label]) => option(id, label)).join('')}</select></label>
-      <label>კამპანიის მიზანი<select name="goal">${goals.map(goal => option(goal)).join('')}</select></label>
-      <label>რეგიონი<select name="region">${regions.map(region => option(region, region, brief.region)).join('')}</select></label>
-      <label>ბიუჯეტი (₾)<input name="budget" type="number" min="1" max="1000000" step="1" value="${brief.budget}" required></label>
+      <label>კამპანიის მიზანი<select name="goal">${goals.map(goal => option(goal, goal, brief.goal)).join('')}</select></label>
+      <label>სამიზნე რეგიონი<select name="region">${regions.map(region => option(region, region, brief.region)).join('')}</select></label>
+      ${brand === 'tbilisi' ? `<label>სამიზნე აუდიტორია<select name="audience" aria-describedby="city-audience-note">${cityAudiences.map(audience => option(audience, audience, campaign ? cityCampaignAudience[campaign] : cityAudiences[0])).join('')}</select><small id="city-audience-note">არჩეული აუდიტორია გადაეცემა Ads Manager-ს.</small></label>` : ''}
+      ${brand === 'tbilisi' ? `<label id="ad-district-field">თბილისის რაიონი<select name="district">${option('', 'მთელი თბილისი')}${cityDistricts.map(name => option(name, name, selectedDistrict)).join('')}</select></label>` : ''}
+      <label>სატესტო ბიუჯეტი (₾)<input name="budget" type="number" min="1" max="1000000" step="1" value="${brief.budget}" required></label>
       <label>ხანგრძლივობა (დღე)<input name="days" type="number" min="1" max="90" step="1" value="${brief.days}" required></label>
     </div>
     <fieldset class="channel-field"><legend>განთავსების არხები</legend><div class="channel-choices">
       ${channels.map(channel => `<label class="channel-option"><input type="checkbox" name="channels" value="${channel}" ${brief.channels.includes(channel) ? 'checked' : ''}> ${icon(channel === 'fm' ? 'radio' : 'grid', 19)} <span>${channelLabels[channel]}</span></label>`).join('')}
     </div></fieldset>
+    ${brand === 'tbilisi' ? '<label class="channel-option"><input type="checkbox" name="partnerTV"> პარტნიორი ტელევიზიის სცენარი · ცალკე შეთანხმებით</label>' : ''}
     <div id="quote" class="quote" aria-live="polite"></div>
     <div class="form-end"><button class="button primary" type="submit" id="send-request">სატესტო მოთხოვნის გაგზავნა ${icon('arrows', 17)}</button></div>
   </form>`);
@@ -1347,7 +1780,13 @@ function readBrief(form, brand) {
     const advertiser = fd.get('advertiser');
     if (!Object.hasOwn(advertisers, advertiser))
         return;
-    return { brand, advertiser, goal: fd.get('goal'), region: fd.get('region'), days: Number(fd.get('days')), budget: Number(fd.get('budget')), channels: chosen };
+    const region = fd.get('region');
+    const selectedDistrict = fd.get('district');
+    const selectedAudience = fd.get('audience');
+    const district = brand === 'tbilisi' && region === 'თბილისი' && cityDistricts.includes(selectedDistrict) ? selectedDistrict : undefined;
+    const audience = brand === 'tbilisi' && cityAudiences.includes(selectedAudience) ? selectedAudience : undefined;
+    const partnerTV = brand === 'tbilisi' && fd.has('partnerTV') ? true : undefined;
+    return { brand, advertiser, district, audience, partnerTV, goal: fd.get('goal'), region, days: Number(fd.get('days')), budget: Number(fd.get('budget')), channels: chosen };
 }
 function renderQuote() {
     if (!brief)
@@ -1355,6 +1794,11 @@ function renderQuote() {
     const form = document.querySelector('#ad-form');
     if (!form)
         return;
+    const district = form.querySelector('[name="district"]');
+    if (district) {
+        district.disabled = form.querySelector('[name="region"]')?.value !== 'თბილისი';
+        district.closest('label').hidden = district.disabled;
+    }
     const current = readBrief(form, brief.brand);
     const target = form.querySelector('#quote');
     const submit = form.querySelector('#send-request');
@@ -1367,7 +1811,8 @@ function renderQuote() {
     const quote = quoteFor(current, tariffs);
     target.innerHTML = `<div class="quote-title"><div><small>რეკომენდებული სატესტო პაკეტი</small><strong>${escapeHtml(quote.name)}</strong></div><b>${money(quote.cost)}</b></div>
     <p>${escapeHtml(tariffs[quote.key].description)}</p>
-    <p class="quote-details">${money(quote.daily)} დღეში × ${current.days} დღე × ${quote.regionFactor} (რეგიონი) × ${quote.goalFactor} (მიზანი)${quote.fmBrands.length ? ` · FM: ${quote.fmBrands.map(id => brands[id].short).join(', ')}` : ''}</p>
+    <p class="quote-details">ილუსტრაციული ფასი · ${money(quote.daily)} დღეში × ${current.days} დღე × ${quote.regionFactor} (რეგიონი) × ${quote.goalFactor} (მიზანი)${quote.fmBrands.length ? ` · FM: ${quote.fmBrands.map(id => brands[id].short).join(', ')}` : ''}</p>
+    ${current.brand === 'tbilisi' ? cityCampaignSummary(current) : ''}
     <p class="${quote.within ? 'within' : 'over'}">${icon(quote.within ? 'check' : 'ad', 15)} ${quote.within ? 'შეესაბამება შენს ბიუჯეტს' : `ბიუჯეტს აჭარბებს ${money(quote.cost - current.budget)}-ით. შეცვალე ბიუჯეტი, დღეები ან არხები.`}</p>`;
     submit.disabled = !quote.within;
 }
@@ -1387,6 +1832,7 @@ function sendRequest(form) {
     openModal(`<div class="modal-head success">${modalClose()}<div class="success-icon">${icon('check', 31)}</div>${demoTag()}
     <h2 id="modal-title">სატესტო მოთხოვნა შექმნილია</h2>
     <p><strong>${order.id}</strong> · ${brands[current.brand].name}<br>${escapeHtml(quote.name)} · ${money(quote.cost)} · სატესტო</p>
+    ${current.brand === 'tbilisi' ? cityCampaignSummary(current) : ''}
     ${!storageAvailable ? '<p>ბრაუზერის შენახვა მიუწვდომელია. ჩანაწერი ხელმისაწვდომია გვერდის განახლებამდე.</p>' : ''}
     <div class="form-end"><a class="button primary" href="${requestDestination(order)}" data-close>მოთხოვნის ნახვა პანელში ${icon('arrows', 17)}</a><button type="button" class="button button-outline" data-export="${order.id}">JSON ჩამოტვირთვა</button></div>
   </div>`);
@@ -1623,11 +2069,13 @@ function render(force = false) {
         }
         selectedBrand = brand;
         document.body.dataset.theme = brand;
-        document.title = brands[brand].name + ' · სადემონსტრაციო ეთერი';
+        document.title = brands[brand].name + (brand === 'tbilisi' ? ' FM 93.5 · თბილისის დღიური' : ' · სადემონსტრაციო ეთერი');
         if (view === 'article' && changed && articlesFor(brand).some(item => item.id === third)) {
             recordActivity(brand, entry => { entry.views[third] = (entry.views[third] ?? 0) + 1; });
         }
-        root.innerHTML = view === 'article' ? articlePage(brand, third) : view === 'advertise' ? offerPage(brand) : publicPage(brand);
+        root.innerHTML = view === 'article' ? articlePage(brand, third) : view === 'advertise' ? offerPage(brand) : brand === 'tbilisi' ? cityHome() : publicPage(brand);
+        if (brand === 'tbilisi' && view === 'advertise')
+            renderCityPartnerPreview();
         if (view === 'article') {
             const title = root.querySelector('h1')?.textContent;
             if (title)
@@ -1636,7 +2084,8 @@ function render(force = false) {
         updatePlayer();
         currentScreen = screen;
     }
-    const section = ['news', 'shows', 'schedule'].includes(second) ? root.querySelector('#' + second) : null;
+    const anchor = brand === 'tbilisi' && view === 'advertise' && third === 'partners' ? third : second;
+    const section = ['news', 'shows', 'schedule', 'events', 'engagement', 'partners'].includes(anchor) ? root.querySelector('#' + anchor) : null;
     if (section) {
         requestAnimationFrame(() => {
             section.tabIndex = -1;
@@ -1644,9 +2093,26 @@ function render(force = false) {
             section.scrollIntoView();
         });
     }
-    else if (changed || !second)
+    else if (changed || !second || (brand === 'tbilisi' && view === 'advertise' && !third))
         window.scrollTo(0, 0);
+    if (changed && brand === 'tbilisi' && view !== 'home' && !section) {
+        const heading = root.querySelector('h1');
+        if (heading) {
+            heading.tabIndex = -1;
+            heading.focus({ preventScroll: true });
+        }
+    }
 }
+document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || modal.open)
+        return;
+    const menu = root.querySelector('.mobile-menu[aria-expanded="true"]');
+    if (!menu)
+        return;
+    menu.setAttribute('aria-expanded', 'false');
+    root.querySelector('.site-nav')?.classList.remove('open');
+    menu.focus();
+});
 document.addEventListener('click', event => {
     const target = event.target.closest('button, a');
     if (!target)
@@ -1677,6 +2143,17 @@ document.addEventListener('click', event => {
         root.querySelector('#request-import')?.click();
     if (d.ad !== undefined)
         adForm(selectedBrand);
+    if (d.cityShare !== undefined)
+        void shareCityArticle();
+    if (d.cityQuiz === 'city' || d.cityQuiz === 'landmarks')
+        openCityQuiz(d.cityQuiz);
+    if (d.cityCampaign && Object.hasOwn(cityCampaigns, d.cityCampaign))
+        adForm('tbilisi', d.cityCampaign);
+    if (d.cityDay !== undefined) {
+        root.querySelector('[data-city-day][aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+        target.setAttribute('aria-pressed', 'true');
+        root.querySelector('#city-event-results').innerHTML = cityEventList(d.cityDay);
+    }
     if (d.category !== undefined) {
         root.querySelector('[data-category][aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
         target.setAttribute('aria-pressed', 'true');
@@ -1722,7 +2199,7 @@ document.addEventListener('click', event => {
     if (d.show !== undefined) {
         const show = brands[selectedBrand].shows[Number(d.show)];
         if (show)
-            openModal(`<article class="modal-head story-detail">${modalClose()}<span class="section-note">სამუშაო დღეები · ${show.time}</span><h2 id="modal-title">${show.title}</h2><p>${show.description}</p><button type="button" class="button primary" data-play>ეთერის მოსმენა</button></article>`);
+            openModal(`<article class="modal-head story-detail">${modalClose()}<span class="section-note">სამუშაო დღეები · ${show.time}${selectedBrand === 'tbilisi' ? ' · ' + cityPresenterRoles[Number(d.show)] : ''}</span><h2 id="modal-title">${show.title}</h2><p>${show.description}</p><button type="button" class="button primary" data-play>ეთერის მოსმენა</button></article>`);
         updatePlayer();
     }
     if (d.partner) {
@@ -1790,6 +2267,10 @@ async function importRequest(input) {
 }
 document.addEventListener('change', event => {
     const target = event.target;
+    if (target.id === 'city-district')
+        refreshDiscovery();
+    if (target.closest('#city-partner-form'))
+        renderCityPartnerPreview();
     if (target.id === 'editor-brand' || target.id === 'editor-article') {
         if (target.id === 'editor-brand') {
             editorBrand = target.value;
@@ -1824,6 +2305,8 @@ document.addEventListener('submit', event => {
     const form = event.target;
     event.preventDefault();
     const data = new FormData(form);
+    if (form.id === 'city-quiz')
+        scoreCityQuiz(form);
     if (form.id === 'ad-form')
         sendRequest(form);
     if (form.id === 'quiz-form' || form.id === 'poll-form') {

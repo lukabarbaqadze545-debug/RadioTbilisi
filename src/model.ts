@@ -22,7 +22,7 @@ const brands: Record<BrandId, Brand> = {
     weekend: [{ time: '10:00', title: 'შაბათ-კვირა ჰერეთზე', description: 'კვირის ამბები და მუსიკა.' }, { time: '15:00', title: 'კახეთის გზები', description: 'საუბარი მოგზაურობაზე.' }]
   },
   tbilisi: {
-    name: 'რადიო თბილისი', short: 'თბილისი', format: 'FM · ვებრადიო', kicker: 'თბილისის ეთერი',
+    name: 'რადიო თბილისი', short: 'თბილისი', format: 'FM 93.5', kicker: 'თბილისის ეთერი',
     headline: ['ქალაქს თავისი', 'რიტმი აქვს.'],
     intro: 'თბილისის ქუჩები, მუსიკა და ადამიანები, რომლებიც ქალაქის რიტმს ქმნიან.',
     section: 'ქალაქის დღიური', sound: 'თბილისის რიტმი',
@@ -79,7 +79,7 @@ const advertisers = {
 } as const
 type Advertiser = keyof typeof advertisers
 type CampaignResults = { impressions: number; clicks: number; spots: number }
-type Brief = { advertiser?: Advertiser; brand: BrandId; goal: Goal; region: Region; days: number; budget: number; channels: Channel[] }
+type Brief = { district?: CityDistrict; audience?: typeof cityAudiences[number]; partnerTV?: boolean; advertiser?: Advertiser; brand: BrandId; goal: Goal; region: Region; days: number; budget: number; channels: Channel[] }
 type Quote = { key: PackageKey; name: string; cost: number; within: boolean; daily: number; regionFactor: number; goalFactor: number; fmBrands: BrandId[] }
 type Order = Brief & { id: string; status: Status; created: string; confirmedOn?: string; results?: CampaignResults; quote: Quote }
 type Placement = { id: string; orderId: string; brand: BrandId; channel: Channel; date: string; time: string }

@@ -1,12 +1,14 @@
 const categories = {
   politics: 'პოლიტიკა', society: 'საზოგადოება', sport: 'სპორტი', music: 'მუსიკა',
-  culture: 'კულტურა', pop: 'პოპკულტურა', region: 'რეგიონული ამბები', fun: 'გასართობი'
+  culture: 'კულტურა', pop: 'პოპკულტურა', region: 'რეგიონული ამბები', fun: 'გასართობი',
+  city: 'ქალაქის ამბები', transport: 'ტრანსპორტი', technology: 'ტექნოლოგიები',
+  events: 'ღონისძიებები', history: 'ქალაქის ისტორია'
 } as const
 type Category = keyof typeof categories
 type Article = { id: string; brand: BrandId; category: Category; title: string; image: string; body: string; published: boolean }
 
 const featuredCategories: Record<BrandId, Category[]> = {
-  hereti: ['region', 'society', 'region'], tbilisi: ['society', 'culture', 'music'],
+  hereti: ['region', 'society', 'region'], tbilisi: ['city', 'culture', 'music'],
   citrus: ['music', 'pop', 'culture'], relax: ['music', 'music', 'culture']
 }
 const extraArticles: Record<BrandId, [Category, string, string, string][]> = {
@@ -16,7 +18,7 @@ const extraArticles: Record<BrandId, [Category, string, string, string][]> = {
     ['culture', 'ოჯახური არქივის ხმები', 'vine', 'რა ინახება საოჯახო ფოტოალბომებში? რეგიონული ეთერისთვის შემოთავაზებული ფორმატი თითო ფოტოსა და მოგონებას მოკლე ხმოვან ისტორიად აქცევს.']
   ],
   tbilisi: [
-    ['politics', 'ქალაქის ტრანსპორტის არჩევანი', 'tbilisi', 'ურბანული დისკუსიის ეს მონახაზი ადარებს ორი გამოგონილი უბნის საჭიროებებს. განხილვის მაგალითებია ავტობუსის სიხშირე, ფეხით გადაადგილება და უსაფრთხო გადასასვლელები.\n\nეს არის საჯარო დისკუსიის ფორმატის ნიმუში.'],
+    ['transport', 'ქალაქის ტრანსპორტის არჩევანი', 'tbilisi', 'ურბანული დისკუსიის ეს მონახაზი ადარებს ორი გამოგონილი უბნის საჭიროებებს. განხილვის მაგალითებია ავტობუსის სიხშირე, ფეხით გადაადგილება და უსაფრთხო გადასასვლელები.\n\nეს არის საჯარო დისკუსიის ფორმატის ნიმუში.'],
     ['sport', 'სირბილის ურბანული მარშრუტი', 'passage', 'ქალაქის ხმოვანი მარშრუტის ესკიზი ეძებს ადგილებს, სადაც მოძრაობასა და მოსმენას ერთად შეძლებ. მაგალითში წყნარი მონაკვეთები ხიდების და ხალხმრავალი ქუჩების ხმებს ენაცვლება.'],
     ['fun', 'შაბათის ქალაქური ქვიზი', 'passage', 'ქალაქის ამოსაცნობად ხშირად დეტალებიც კმარა. წამყვანი მონაცვლეობით კითხულობს აღწერასა და ხმოვან მინიშნებებს, მსმენელები კი პასუხს სთავაზობენ.']
   ],
@@ -30,12 +32,33 @@ const extraArticles: Record<BrandId, [Category, string, string, string][]> = {
     ['fun', 'ერთი წუთი გარემოს მოსასმენად', 'relax', 'აირჩიე ერთი ოთახი ან ეზო და ერთმანეთისგან გამოყავი ახლო და შორი ხმები. ამ მცირე ექსპერიმენტისთვის სპეციალური მოწყობილობა არ გჭირდება.']
   ]
 }
+const cityDistricts = ['ვაკე', 'საბურთალო', 'მთაწმინდა', 'გლდანი', 'ისანი', 'სამგორი', 'დიდუბე', 'ჩუღურეთი', 'ნაძალადევი', 'კრწანისი'] as const
+type CityDistrict = typeof cityDistricts[number]
+const cityCategories = ['city', 'culture', 'music', 'sport', 'transport', 'technology', 'events', 'history'] as const satisfies readonly Category[]
+const districtStories: readonly (readonly [Category, string, string, string])[] = [
+  ['culture', 'როგორ შევადგინოთ ვაკის არქიტექტურული მარშრუტი?', 'passage', 'შეარჩიე მოკლე მარშრუტი და დააკვირდი სადარბაზოებს, აივნებსა და ეზოებს. ფოტოებისა და ჩანაწერების მიხედვით შეგიძლია შენობებს შორის მსგავსებები და განსხვავებები დაინახო.'],
+  ['technology', 'საბურთალოს ციფრული ხმოვანი რუკა', 'studio', 'ხმოვანი რუკისთვის საკმარისია მოკლე ჩანაწერი, მდებარეობა და დრო. საცდელი სიუჟეტი გვთავაზობს რამდენიმე ჩანაწერის შედარებას დილასა და საღამოს.'],
+  ['history', 'მთაწმინდაზე ფუნიკულიორის კვალდაკვალ', 'tbilisi', 'თბილისის ფუნიკულიორი ქალაქის ქვედა ნაწილს მთაწმინდასთან აკავშირებს. მარშრუტი ქალაქის რელიეფისა და ისტორიული ტრანსპორტის გასაცნობად გამოდგება.'],
+  ['sport', 'გლდანში სარბენი მარშრუტის დაგეგმვა', 'passage', 'სარბენად მოსახერხებელი გზა შეაფასე ზედაპირის, განათებისა და გადასასვლელების მიხედვით. დაიწყე მოკლე მანძილით და გაითვალისწინე დასვენების ადგილები.'],
+  ['city', 'ისნის უბნის აუდიოდღიური', 'studio', 'სადემონსტრაციო დღიურში უბნის დილას სამი ხმით ვყვებით: ქუჩის მოძრაობით, ნაბიჯებითა და ეზოს ფონით. სხვადასხვა დროს ჩაწერილი ხმები ერთმანეთს შეადარე.'],
+  ['transport', 'სამგორის მგზავრობის დაგეგმვა', 'passage', 'მგზავრობის დაგეგმვისას შეადარე ფეხით გასავლელი გზა და გადაჯდომების რაოდენობა. მარშრუტის შერჩევამდე გადაამოწმე საზოგადოებრივი ტრანსპორტის განრიგი.'],
+  ['events', 'როგორ დავგეგმოთ ბაზრობის პროგრამა დიდუბეში?', 'passage', 'ეს გამოგონილი ღონისძიების სცენარი აერთიანებს მცირე გამოფენას, მოკლე საუბარსა და ადგილობრივი ხელოსნების სადემონსტრაციო დახლებს.'],
+  ['music', 'ჩუღურეთის ხმებიდან მუსიკამდე', 'vinyl', 'ქუჩის რიტმი, საუბარი და მუსიკა ქალაქის ხმის ნაწილია. საცდელი პლეილისტისთვის შეარჩიე სამი ჩანაწერი, რომლებიც ერთ სივრცეს სხვადასხვა განწყობით აღწერს.'],
+  ['history', 'ნაძალადევის სარკინიგზო მეხსიერება', 'passage', 'უბნის ისტორიის შესასწავლად შეადარე ძველი რუკები, ფოტოები და ქალაქის ტრანსპორტის მარშრუტები. დააკვირდი, როგორ იცვლებოდა ქუჩების ქსელი რკინიგზის მიმდებარედ.'],
+  ['city', 'კრწანისის საფეხმავლო დღიური', 'tbilisi', 'ამ საცდელ მარშრუტში გასეირნება იწყება ხალხმრავალ ქუჩაზე და მთავრდება შედარებით წყნარ მონაკვეთზე. ჩანაწერებში მონიშნე გადასასვლელები და მოსასვენებელი ადგილები.']
+]
+const districtStoryId = (index: number) => 'tbilisi-city' + String(index + 1).padStart(4, '0')
+const cityMetadata = new Map([...districtStories.map((_, i) => districtStoryId(i)), ...Array.from({ length: 6 }, (_, i) => 'tbilisi-' + (i + 1))]
+  .map((id, i) => [id, { district: cityDistricts[i] as CityDistrict | undefined, publishedAt: new Date(Date.UTC(2025, 5, 13, 15 - i)).toISOString() }]))
 const seedArticles: Article[] = brandIds.flatMap(brand => [
   ...brands[brand].cards.map((card, i) => ({
     id: brand + '-' + (i + 1), brand, category: featuredCategories[brand][i],
     title: card.title, image: card.image, body: card.description, published: true
   })),
-  ...extraArticles[brand].map(([category, title, image, body], i) => ({ id: brand + '-' + (i + 4), brand, category, title, image, body, published: true }))
+  ...extraArticles[brand].map(([category, title, image, body], i) => ({ id: brand + '-' + (i + 4), brand, category, title, image, body, published: true })),
+  ...(brand === 'tbilisi' ? districtStories.map(([category, title, image, body], i) => ({
+    id: districtStoryId(i), brand, category, title, image, body, published: true
+  })) : [])
 ])
 const articleHref = (article: Article) => '#' + article.brand + '/article/' + article.id
 function articlesFor(brand: BrandId, published = true) {
